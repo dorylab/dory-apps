@@ -7,7 +7,9 @@ Install apps through **App Center** in Dory 0.40.0 or later. Desktop supports Ap
 | App | Version | What it does |
 | --- | --- | --- |
 | Discover | 0.3.0 | Explore logs and events on ClickHouse, Apache Doris, DuckDB or StarRocks. |
-| LanceDB Studio | 1.0.0 | Inspect local LanceDB tables, images, similar records and history. Includes a native driver. |
+| LanceDB Studio | [1.1.0](https://github.com/dorylab/lancedb-studio/releases/tag/v1.1.0) | Compare vector retrieval, visualize embeddings and run read-only SQL over pinned snapshots. Includes a native driver. |
+
+Studio 1.1.0 requires a Dory build with the new catalog channel, snapshot SQL and retrieval APIs (minimum host level 0.40.1). Legacy builds continue to receive Studio 1.0.0. Updating the host does not change existing connections. See the [Studio guide](https://github.com/dorylab/lancedb-studio/blob/v1.1.0/README.md) for the offline demo and optional model permissions.
 
 ## Developer Kit
 
@@ -25,5 +27,6 @@ The [portable kit](https://github.com/dorylab/dory-apps/releases/download/catalo
 
 Dory verifies the exact bytes of the schema 2 catalog and its media with independent Ed25519 signatures. The public key in this repository is for comparison with a trusted Dory build. Distribution assets and SHA-256 digests are published with each revision. Keep the trusted key separate from downloaded files.
 
-- [Signed catalog](https://github.com/dorylab/dory-apps/releases/latest/download/catalog.json) and [signature](https://github.com/dorylab/dory-apps/releases/latest/download/catalog.json.sig)
-- [Media](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-media.json) and [signature](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-media.json.sig)
+- [Signed catalog](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-v2.json) and [signature](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-v2.json.sig)
+- [Media](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-media-v2.json) and [signature](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-media-v2.json.sig)
+- [Legacy catalog](https://github.com/dorylab/dory-apps/releases/latest/download/catalog.json) and [legacy media](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-media.json) remain on revision 1.
