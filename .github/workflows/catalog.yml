@@ -1,0 +1,40 @@
+name: Publish App Center
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['catalog/*.json']
+permissions:
+  contents: write
+concurrency:
+  group: publish-app-center
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: catalog-signing
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify prior channels and reviewed packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out
+          gh release download catalog-5 -D out
+          (cd out && sha256sum --strict --check ../catalog/legacy.sha256 && rm SHA256SUMS)
+          cp catalog/*.json catalog-v4-public.pem out/
+          node catalog/verify.mjs
+      - name: Sign and verify both documents
+        env:
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: |
+          node catalog/sign.mjs
+          (cd out && sha256sum * > ../SHA256SUMS && mv ../SHA256SUMS .)
+      - name: Publish verified draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash catalog/publish.sh

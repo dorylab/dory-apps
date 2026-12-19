@@ -32,3 +32,9 @@ Dory verifies the exact bytes of the schema 2 catalog and its media with indepen
 - [Signed catalog](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-v2.json) and [signature](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-v2.json.sig)
 - [Media](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-media-v2.json) and [signature](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-media-v2.json.sig)
 - [Legacy catalog](https://github.com/dorylab/dory-apps/releases/latest/download/catalog.json) and [legacy media](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-media.json) include Log Viewer 0.4.1 alongside Studio 1.0.0 in revision 4.
+
+## Automated releases
+
+The v4 channel uses [the rotated public key](catalog-v4-public.pem). Old channels retain the original key. The release SHA256SUMS asset covers every file except itself. The root SHA256SUMS is the revision 5 baseline.
+
+For a reviewed update, edit both documents in catalog/, increment their shared revision by one, and update notes.md. A push to main changing these JSON files triggers Publish App Center. It verifies all archives, carries forward the original signed channels, signs both v4 documents through the main-only catalog-signing environment, compares uploaded digests and publishes the draft. Use workflow_dispatch on main to retry. Never put signing credentials in PRs, artifacts or logs.
