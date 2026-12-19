@@ -1,0 +1,234 @@
+{
+    "id": "dory.mongodb-studio",
+    "name": "MongoDB Studio",
+    "publisher": "dory",
+    "version": "0.2.1",
+    "schemaVersion": 2,
+    "apiVersion": 2,
+    "ui": {
+        "root": "frontend/out",
+        "entry": "/"
+    },
+    "type": "datasource",
+    "driver": {
+        "capabilities": [
+            "catalog.list",
+            "schema.read",
+            "data.scan"
+        ],
+        "methods": [
+            "listDatabases",
+            "listCollections",
+            "find",
+            "aggregate",
+            "inferSchema",
+            "listIndexes",
+            "nextPage",
+            "closeCursor",
+            "explain",
+            "overview",
+            "performance",
+            "previewStage"
+        ],
+        "id": "mongodb",
+        "name": "MongoDB",
+        "entry": "driver/index.cjs",
+        "fields": [
+            {
+                "key": "mode",
+                "kind": "select",
+                "label": "Connection mode",
+                "labelI18n": {
+                    "zh": "连接方式",
+                    "ja": "接続モード",
+                    "es": "Modo de conexión"
+                },
+                "required": true,
+                "options": [
+                    "URI",
+                    "Manual"
+                ]
+            },
+            {
+                "key": "uri",
+                "kind": "password",
+                "label": "MongoDB URI",
+                "labelI18n": {
+                    "zh": "MongoDB 连接串",
+                    "ja": "MongoDB URI",
+                    "es": "URI de MongoDB"
+                },
+                "required": true,
+                "when": {
+                    "key": "mode",
+                    "value": "URI"
+                }
+            },
+            {
+                "key": "hosts",
+                "kind": "text",
+                "label": "Hosts (host:port, …)",
+                "labelI18n": {
+                    "zh": "主机列表 (host:port, …)",
+                    "ja": "ホスト一覧",
+                    "es": "Servidores (host:puerto, …)"
+                },
+                "required": true,
+                "when": {
+                    "key": "mode",
+                    "value": "Manual"
+                }
+            },
+            {
+                "key": "auth",
+                "kind": "select",
+                "label": "Authentication",
+                "labelI18n": {
+                    "zh": "认证方式",
+                    "ja": "認証方式",
+                    "es": "Autenticación"
+                },
+                "required": true,
+                "options": [
+                    "None",
+                    "SCRAM-SHA-256",
+                    "SCRAM-SHA-1"
+                ],
+                "when": {
+                    "key": "mode",
+                    "value": "Manual"
+                }
+            },
+            {
+                "key": "username",
+                "kind": "text",
+                "label": "Username",
+                "labelI18n": {
+                    "zh": "用户名",
+                    "ja": "ユーザー名",
+                    "es": "Usuario"
+                },
+                "required": false,
+                "when": {
+                    "key": "mode",
+                    "value": "Manual"
+                }
+            },
+            {
+                "key": "password",
+                "kind": "password",
+                "label": "Password",
+                "labelI18n": {
+                    "zh": "密码",
+                    "ja": "パスワード",
+                    "es": "Contraseña"
+                },
+                "required": false,
+                "when": {
+                    "key": "mode",
+                    "value": "Manual"
+                }
+            },
+            {
+                "key": "authSource",
+                "kind": "text",
+                "label": "Auth database",
+                "labelI18n": {
+                    "zh": "认证数据库",
+                    "ja": "認証データベース",
+                    "es": "Base de autenticación"
+                },
+                "required": false,
+                "when": {
+                    "key": "mode",
+                    "value": "Manual"
+                }
+            },
+            {
+                "key": "replicaSet",
+                "kind": "text",
+                "label": "Replica set",
+                "labelI18n": {
+                    "zh": "副本集",
+                    "ja": "レプリカセット",
+                    "es": "Conjunto de réplicas"
+                },
+                "required": false,
+                "when": {
+                    "key": "mode",
+                    "value": "Manual"
+                }
+            },
+            {
+                "key": "tls",
+                "kind": "boolean",
+                "label": "TLS",
+                "labelI18n": {
+                    "zh": "TLS",
+                    "ja": "TLS",
+                    "es": "TLS"
+                },
+                "required": false,
+                "when": {
+                    "key": "mode",
+                    "value": "Manual"
+                }
+            },
+            {
+                "key": "database",
+                "kind": "text",
+                "label": "Default database",
+                "labelI18n": {
+                    "zh": "默认数据库",
+                    "ja": "既定のデータベース",
+                    "es": "Base de datos predeterminada"
+                },
+                "required": false
+            },
+            {
+                "key": "ca",
+                "kind": "textarea",
+                "label": "CA certificate (PEM)",
+                "labelI18n": {
+                    "zh": "CA 证书 (PEM)",
+                    "ja": "CA 証明書 (PEM)",
+                    "es": "Certificado CA (PEM)"
+                },
+                "required": false
+            },
+            {
+                "key": "privateNetwork",
+                "kind": "boolean",
+                "label": "Allow private network / localhost",
+                "labelI18n": {
+                    "zh": "允许访问内网或本机",
+                    "ja": "プライベートネットワークを許可",
+                    "es": "Permitir red privada y localhost"
+                },
+                "required": false
+            },
+            {
+                "key": "timeout",
+                "kind": "number",
+                "label": "Timeout (1–20 s, default 20)",
+                "labelI18n": {
+                    "zh": "超时（1–20 秒，默认 20）",
+                    "ja": "タイムアウト（1–20 秒）",
+                    "es": "Tiempo de espera (1–20 s)"
+                },
+                "required": false
+            }
+        ]
+    },
+    "workspace": {
+        "mode": "full",
+        "defaultView": "home",
+        "views": [
+            {
+                "id": "home",
+                "title": "MongoDB Studio",
+                "path": "/"
+            }
+        ]
+    }
+}

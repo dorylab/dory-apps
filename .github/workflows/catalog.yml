@@ -1,6 +1,13 @@
 name: Publish App Center
 on:
+  schedule:
+    - cron: '17,47 * * * *'
   workflow_dispatch:
+    inputs:
+      sync:
+        type: boolean
+        description: Check both Studio repositories for attested releases
+        default: true
   push:
     branches: [main]
     paths: ['catalog/*.json']
@@ -10,14 +17,38 @@ concurrency:
   group: publish-app-center
   cancel-in-progress: false
 jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.sync)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      publish: ${{ steps.update.outputs.publish }}
+      commit: ${{ steps.update.outputs.commit }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 catalog/sync.py
+          if ! git diff --quiet -- catalog; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add catalog/catalog-v4.json catalog/catalog-media-v4.json catalog/notes.md
+            git commit -m 'Sync verified Studio releases'
+            git push origin HEAD:main
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   publish:
-    if: github.ref == 'refs/heads/main'
+    needs: sync
+    if: always() && !cancelled() && (needs.sync.result == 'skipped' || (needs.sync.result == 'success' && needs.sync.outputs.publish == 'true')) && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: catalog-signing
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ needs.sync.outputs.commit || github.sha }}
           persist-credentials: false
       - name: Verify prior channels and reviewed packages
         env:
@@ -26,7 +57,7 @@ jobs:
           mkdir out
           gh release download catalog-5 -D out
           (cd out && sha256sum --strict --check ../catalog/legacy.sha256 && rm SHA256SUMS)
-          cp catalog/*.json catalog-v4-public.pem out/
+          cp catalog/catalog-v4.json catalog/catalog-media-v4.json catalog-v4-public.pem out/
           node catalog/verify.mjs
       - name: Sign and verify both documents
         env:

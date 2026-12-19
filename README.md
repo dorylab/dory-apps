@@ -8,6 +8,10 @@ Install apps through **App Center** in Dory 0.40.0 or later. Desktop supports Ap
 | --- | --- | --- |
 | Log Viewer | [0.4.1](https://github.com/dorylab/dory-apps/releases/tag/catalog-4) | Explore logs, filter by severity and compare events on ClickHouse, Apache Doris, DuckDB or StarRocks. |
 | LanceDB Studio | [1.1.1](https://github.com/dorylab/lancedb-studio/releases/tag/v1.1.1) | Compare vector retrieval, visualize embeddings and run read-only SQL over pinned snapshots. Includes a native driver. |
+| Elasticsearch Studio | [0.2.1](https://github.com/dorylab/elasticsearch-studio/releases/tag/v0.2.1) | Explore logs, compare search rankings and inspect cluster health. |
+| MongoDB Studio | [0.2.1](https://github.com/dorylab/mongodb-studio/releases/tag/v0.2.1) | Browse documents, preview pipelines and review query plans. |
+
+The two remote Studios require a v4-enabled host. Dory 0.41.1 continues to use v2.
 
 **Discover is now Log Viewer.** Select **Update** on your existing installation in App Center to keep your configured views, filters, history and table layout. Both catalog channels carry the same Log Viewer packages. [Watch the sample walkthrough](https://github.com/dorylab/dory-apps/releases/download/catalog-4/log-viewer.webm).
 
@@ -27,6 +31,8 @@ The [portable kit](https://github.com/dorylab/dory-apps/releases/download/catalo
 
 ## Release verification
 
+- [Current catalog](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-v4.json) and [media](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-media-v4.json) use the v4 public key.
+
 Dory verifies the exact bytes of the schema 2 catalog and its media with independent Ed25519 signatures. The public key in this repository is for comparison with a trusted Dory build. Distribution assets and SHA-256 digests are published with each revision. Keep the trusted key separate from downloaded files.
 
 - [Signed catalog](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-v2.json) and [signature](https://github.com/dorylab/dory-apps/releases/latest/download/catalog-v2.json.sig)
@@ -36,5 +42,7 @@ Dory verifies the exact bytes of the schema 2 catalog and its media with indepen
 ## Automated releases
 
 The v4 channel uses [the rotated public key](catalog-v4-public.pem). Old channels retain the original key. The release SHA256SUMS asset covers every file except itself. The root SHA256SUMS is the revision 5 baseline.
+
+For either Studio, bump the package and manifest versions on main, then run **Verify and package** on main with **publish** enabled. The catalog checks every 30 minutes or on manual dispatch. Updates require all three GitHub-hosted build attestations from the pinned release commit on main and the same reviewed manifest except for the version. The sync job cannot read the signing secret. For manifest changes, review the new permissions and update the pinned manifest before resuming.
 
 For a reviewed update, edit both documents in catalog/, increment their shared revision by one, and update notes.md. A push to main changing these JSON files triggers Publish App Center. It verifies all archives, carries forward the original signed channels, signs both v4 documents through the main-only catalog-signing environment, compares uploaded digests and publishes the draft. Use workflow_dispatch on main to retry. Never put signing credentials in PRs, artifacts or logs.
