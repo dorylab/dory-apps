@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 7,
+  "revision": 8,
   "apps": [
     {
       "id": "dory.discover",
@@ -1239,17 +1239,17 @@
       "id": "dory.databend-studio",
       "name": "Databend Studio",
       "publisher": "dorylab",
-      "version": "0.3.3",
-      "minHostVersion": "0.42.1",
+      "version": "0.3.4",
+      "minHostVersion": "0.42.2",
       "platform": "darwin",
       "arch": "arm64",
       "apiVersion": 2,
-      "size": 640631,
-      "sha256": "955c36cca71b76a03dddcfcde08ec8fb62f2ecf4a794a01a751d417bbfbd85f6",
-      "contentSha256": "3d931bf52ba4e4d7e6ee6d7950eed1ebe072e799d5539b6af22ace9e24325913",
-      "url": "https://github.com/dorylab/databend-driver/releases/download/v0.3.3/dory.databend-studio-0.3.3-darwin-arm64.doryapp",
-      "description": "Import CSV, NDJSON and Parquet files from Stage, compare FUSE snapshots by row and field, and restore data to a new table. Requires Dory 0.42.1 or later.",
-      "changelog": "https://github.com/dorylab/databend-driver/releases/tag/v0.3.3",
+      "size": 640657,
+      "sha256": "7cd333b4fd10f2803bc6a8fe381c5746eb5edbf8ad53b07fb61b25d61e0b0328",
+      "contentSha256": "cb6920f05c41f8305845042050dcbdf93c3ac799dfd75602782a33a4d083559e",
+      "url": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/dory.databend-studio-0.3.4-darwin-arm64.doryapp",
+      "description": "Import Stage files and compare FUSE snapshots. Connect through Dory with SSH tunnels, custom CA certificates or mutual TLS. Requires Dory 0.42.2 or later.",
+      "changelog": "https://github.com/dorylab/databend-driver/releases/tag/v0.3.4",
       "type": "datasource",
       "driverId": "databend",
       "driverName": "Databend",
@@ -1279,23 +1279,23 @@
         "sqlWrite_finishUpload",
         "sqlWrite_cancelUpload"
       ],
-      "screenshot": "https://github.com/dorylab/databend-driver/releases/download/v0.3.3/time-travel.png"
+      "screenshot": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/time-travel.png"
     },
     {
       "id": "dory.databend-studio",
       "name": "Databend Studio",
       "publisher": "dorylab",
-      "version": "0.3.3",
-      "minHostVersion": "0.42.1",
+      "version": "0.3.4",
+      "minHostVersion": "0.42.2",
       "platform": "linux",
       "arch": "x64",
       "apiVersion": 2,
-      "size": 640657,
-      "sha256": "7e863085e11857de23a485ea13057a14485e5b430d76bd32ed62145dfccb2238",
-      "contentSha256": "f259785489d938efceee8775ddcaf62ef0f216fed880f633ec21a28ffa6daaed",
-      "url": "https://github.com/dorylab/databend-driver/releases/download/v0.3.3/dory.databend-studio-0.3.3-linux-x64.doryapp",
-      "description": "Import CSV, NDJSON and Parquet files from Stage, compare FUSE snapshots by row and field, and restore data to a new table. Requires Dory 0.42.1 or later.",
-      "changelog": "https://github.com/dorylab/databend-driver/releases/tag/v0.3.3",
+      "size": 640541,
+      "sha256": "f6bff42dd897d9ee828227b1c4fef61ade6caf938782dbf8c246dd0bdb90f6fe",
+      "contentSha256": "6e6a9c830931039454846dccb806ea4a3380624b57d496253e714e3ffc4b1b55",
+      "url": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/dory.databend-studio-0.3.4-linux-x64.doryapp",
+      "description": "Import Stage files and compare FUSE snapshots. Connect through Dory with SSH tunnels, custom CA certificates or mutual TLS. Requires Dory 0.42.2 or later.",
+      "changelog": "https://github.com/dorylab/databend-driver/releases/tag/v0.3.4",
       "type": "datasource",
       "driverId": "databend",
       "driverName": "Databend",
@@ -1325,23 +1325,23 @@
         "sqlWrite_finishUpload",
         "sqlWrite_cancelUpload"
       ],
-      "screenshot": "https://github.com/dorylab/databend-driver/releases/download/v0.3.3/time-travel.png"
+      "screenshot": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/time-travel.png"
     },
     {
       "id": "dory.databend-studio",
       "name": "Databend Studio",
       "publisher": "dorylab",
-      "version": "0.3.3",
-      "minHostVersion": "0.42.1",
+      "version": "0.3.4",
+      "minHostVersion": "0.42.2",
       "platform": "linux",
       "arch": "arm64",
       "apiVersion": 2,
-      "size": 640655,
-      "sha256": "59a84d59188e54f4b032f3ab861af600f0c247a990828657a2a05787cec0a415",
-      "contentSha256": "ee51324a1ed6d1a8c25ae0cfefecb756d57af2aa25738066589620ba5390fe3d",
-      "url": "https://github.com/dorylab/databend-driver/releases/download/v0.3.3/dory.databend-studio-0.3.3-linux-arm64.doryapp",
-      "description": "Import CSV, NDJSON and Parquet files from Stage, compare FUSE snapshots by row and field, and restore data to a new table. Requires Dory 0.42.1 or later.",
-      "changelog": "https://github.com/dorylab/databend-driver/releases/tag/v0.3.3",
+      "size": 640541,
+      "sha256": "68cb47f7ef7083436f2c54542287bf5137acaacea27de61bd13e9b360a6ac143",
+      "contentSha256": "76d1913f817553eb44791c979709393dabcf62ab95af88bbeb47db6454c9ae8b",
+      "url": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/dory.databend-studio-0.3.4-linux-arm64.doryapp",
+      "description": "Import Stage files and compare FUSE snapshots. Connect through Dory with SSH tunnels, custom CA certificates or mutual TLS. Requires Dory 0.42.2 or later.",
+      "changelog": "https://github.com/dorylab/databend-driver/releases/tag/v0.3.4",
       "type": "datasource",
       "driverId": "databend",
       "driverName": "Databend",
@@ -1371,7 +1371,7 @@
         "sqlWrite_finishUpload",
         "sqlWrite_cancelUpload"
       ],
-      "screenshot": "https://github.com/dorylab/databend-driver/releases/download/v0.3.3/time-travel.png"
+      "screenshot": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/time-travel.png"
     }
   ]
 }

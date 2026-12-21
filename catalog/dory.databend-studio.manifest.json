@@ -2,8 +2,8 @@
     "id": "dory.databend-studio",
     "name": "Databend Studio",
     "publisher": "dorylab",
-    "version": "0.3.3",
-    "minHostVersion": "0.42.1",
+    "version": "0.3.4",
+    "minHostVersion": "0.42.2",
     "schemaVersion": 2,
     "apiVersion": 2,
     "ui": {
@@ -104,7 +104,8 @@
                     "es": "Rol"
                 }
             }
-        ]
+        ],
+        "httpEndpoint": "endpoint"
     },
     "workspace": {
         "mode": "composed",

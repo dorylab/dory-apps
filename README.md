@@ -10,9 +10,9 @@ Install apps through **App Center** in Dory 0.40.0 or later. Desktop supports Ap
 | LanceDB Studio | [1.1.1](https://github.com/dorylab/lancedb-studio/releases/tag/v1.1.1) | Compare vector retrieval, visualize embeddings and run read-only SQL over pinned snapshots. Includes a native driver. |
 | Elasticsearch Studio | [0.2.1](https://github.com/dorylab/elasticsearch-studio/releases/tag/v0.2.1) | Explore logs, compare search rankings and inspect cluster health. |
 | MongoDB Studio | [0.2.1](https://github.com/dorylab/mongodb-studio/releases/tag/v0.2.1) | Browse documents, preview pipelines and review query plans. |
-| Databend Studio | [0.3.3](https://github.com/dorylab/databend-driver/releases/tag/v0.3.3) | Import Stage files, compare snapshot rows and recover historical data to a new table. |
+| Databend Studio | [0.3.4](https://github.com/dorylab/databend-driver/releases/tag/v0.3.4) | Import Stage files, compare snapshot rows and restore historical data over Dory-managed SSH and TLS connections. |
 
-Databend Studio requires Dory 0.42.1 or later. See the [Studio guide](https://github.com/dorylab/databend-driver/blob/v0.3.3/studio/README.md) for access requirements and row comparison limits.
+Databend Studio 0.3.4 requires Dory 0.42.2 or later. See the [Studio guide](https://github.com/dorylab/databend-driver/blob/v0.3.4/studio/README.md) for access requirements and row comparison limits.
 
 Elasticsearch Studio and MongoDB Studio require a v4-enabled host. Dory 0.41.1 continues to use v2.
 
