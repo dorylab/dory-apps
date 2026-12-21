@@ -15,6 +15,7 @@ const repositories = new Map([
     ['dory.lancedb-studio', 'lancedb-studio'],
     ['dory.elasticsearch-studio', 'elasticsearch-studio'],
     ['dory.mongodb-studio', 'mongodb-studio'],
+    ['dory.databend-studio', 'databend-driver'],
 ]);
 for (const app of catalog.apps) {
     const target = [app.id, app.platform, app.arch].join('/');

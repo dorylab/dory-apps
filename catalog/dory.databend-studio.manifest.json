@@ -1,0 +1,153 @@
+{
+    "id": "dory.databend-studio",
+    "name": "Databend Studio",
+    "publisher": "dorylab",
+    "version": "0.3.3",
+    "minHostVersion": "0.42.1",
+    "schemaVersion": 2,
+    "apiVersion": 2,
+    "ui": {
+        "root": "frontend/out",
+        "entry": "/"
+    },
+    "type": "datasource",
+    "driver": {
+        "capabilities": [
+            "catalog.databases",
+            "catalog.list",
+            "schema.read",
+            "data.scan",
+            "sql.execute",
+            "sql.write"
+        ],
+        "methods": [
+            "sqlRead_info",
+            "sqlRead_csvFormats",
+            "sqlRead_stages",
+            "sqlRead_files",
+            "sqlRead_inspect",
+            "sqlRead_snapshots",
+            "sqlRead_snapshot",
+            "sqlRead_diff",
+            "sqlRead_history",
+            "sqlWrite_create",
+            "sqlWrite_copy",
+            "sqlWrite_restore",
+            "sqlWrite_beginUpload",
+            "sqlWrite_chunk",
+            "sqlWrite_finishUpload",
+            "sqlWrite_cancelUpload"
+        ],
+        "id": "databend",
+        "name": "Databend",
+        "entry": "driver/index.cjs",
+        "fields": [
+            {
+                "key": "endpoint",
+                "kind": "text",
+                "label": "Endpoint URL",
+                "labelI18n": {
+                    "zh": "端点地址",
+                    "ja": "エンドポイント URL",
+                    "es": "URL del servidor"
+                },
+                "required": true
+            },
+            {
+                "key": "username",
+                "kind": "text",
+                "label": "Username",
+                "labelI18n": {
+                    "zh": "用户名",
+                    "ja": "ユーザー名",
+                    "es": "Usuario"
+                },
+                "required": true
+            },
+            {
+                "key": "password",
+                "kind": "password",
+                "label": "Password",
+                "labelI18n": {
+                    "zh": "密码",
+                    "ja": "パスワード",
+                    "es": "Contraseña"
+                }
+            },
+            {
+                "key": "database",
+                "kind": "text",
+                "label": "Database",
+                "labelI18n": {
+                    "zh": "数据库",
+                    "ja": "データベース",
+                    "es": "Base de datos"
+                }
+            },
+            {
+                "key": "warehouse",
+                "kind": "text",
+                "label": "Warehouse",
+                "labelI18n": {
+                    "zh": "计算仓库",
+                    "ja": "ウェアハウス",
+                    "es": "Almacén"
+                }
+            },
+            {
+                "key": "role",
+                "kind": "text",
+                "label": "Role",
+                "labelI18n": {
+                    "zh": "角色",
+                    "ja": "ロール",
+                    "es": "Rol"
+                }
+            }
+        ]
+    },
+    "workspace": {
+        "mode": "composed",
+        "defaultView": "overview",
+        "views": [
+            {
+                "id": "overview",
+                "title": "Overview",
+                "titleI18n": {
+                    "zh": "概览",
+                    "ja": "概要",
+                    "es": "Resumen"
+                },
+                "path": "/"
+            },
+            {
+                "id": "sql-console",
+                "builtin": "dory.sql-console"
+            },
+            {
+                "id": "explorer",
+                "builtin": "dory.explorer"
+            },
+            {
+                "id": "stage",
+                "title": "Stage",
+                "titleI18n": {
+                    "zh": "Stage 文件",
+                    "ja": "ステージ",
+                    "es": "Stage"
+                },
+                "path": "/stage/"
+            },
+            {
+                "id": "time-travel",
+                "title": "Time Travel",
+                "titleI18n": {
+                    "zh": "时间旅行",
+                    "ja": "タイムトラベル",
+                    "es": "Viaje en el tiempo"
+                },
+                "path": "/time-travel/"
+            }
+        ]
+    }
+}

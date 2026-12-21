@@ -10,8 +10,11 @@ Install apps through **App Center** in Dory 0.40.0 or later. Desktop supports Ap
 | LanceDB Studio | [1.1.1](https://github.com/dorylab/lancedb-studio/releases/tag/v1.1.1) | Compare vector retrieval, visualize embeddings and run read-only SQL over pinned snapshots. Includes a native driver. |
 | Elasticsearch Studio | [0.2.1](https://github.com/dorylab/elasticsearch-studio/releases/tag/v0.2.1) | Explore logs, compare search rankings and inspect cluster health. |
 | MongoDB Studio | [0.2.1](https://github.com/dorylab/mongodb-studio/releases/tag/v0.2.1) | Browse documents, preview pipelines and review query plans. |
+| Databend Studio | [0.3.3](https://github.com/dorylab/databend-driver/releases/tag/v0.3.3) | Import Stage files, compare snapshot rows and recover historical data to a new table. |
 
-The two remote Studios require a v4-enabled host. Dory 0.41.1 continues to use v2.
+Databend Studio requires Dory 0.42.1 or later. See the [Studio guide](https://github.com/dorylab/databend-driver/blob/v0.3.3/studio/README.md) for access requirements and row comparison limits.
+
+Elasticsearch Studio and MongoDB Studio require a v4-enabled host. Dory 0.41.1 continues to use v2.
 
 **Discover is now Log Viewer.** Select **Update** on your existing installation in App Center to keep your configured views, filters, history and table layout. Both catalog channels carry the same Log Viewer packages. [Watch the sample walkthrough](https://github.com/dorylab/dory-apps/releases/download/catalog-4/log-viewer.webm).
 
@@ -43,6 +46,6 @@ Dory verifies the exact bytes of the schema 2 catalog and its media with indepen
 
 The v4 channel uses [the rotated public key](catalog-v4-public.pem). Old channels retain the original key. The release SHA256SUMS asset covers every file except itself. The root SHA256SUMS is the revision 5 baseline.
 
-For either Studio, bump the package and manifest versions on main, then run **Verify and package** on main with **publish** enabled. The catalog checks every 30 minutes or on manual dispatch. Updates require all three GitHub-hosted build attestations from the pinned release commit on main and the same reviewed manifest except for the version. The sync job cannot read the signing secret. For manifest changes, review the new permissions and update the pinned manifest before resuming.
+For Elasticsearch Studio and MongoDB Studio, bump the package and manifest versions on main, then run **Verify and package** on main with **publish** enabled. The catalog checks every 30 minutes or on manual dispatch. Updates require all three GitHub-hosted build attestations from the pinned release commit on main and the same reviewed manifest except for the version. The sync job cannot read the signing secret. For manifest changes, review the new permissions and update the pinned manifest before resuming.
 
 For a reviewed update, edit both documents in catalog/, increment their shared revision by one, and update notes.md. A push to main changing these JSON files triggers Publish App Center. It verifies all archives, carries forward the original signed channels, signs both v4 documents through the main-only catalog-signing environment, compares uploaded digests and publishes the draft. Use workflow_dispatch on main to retry. Never put signing credentials in PRs, artifacts or logs.

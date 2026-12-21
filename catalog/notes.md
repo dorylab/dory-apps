@@ -1,7 +1,3 @@
-[Elasticsearch Studio 0.2.1](https://github.com/dorylab/elasticsearch-studio/releases/tag/v0.2.1) adds read-only log exploration, relevance comparison, Query DSL, aggregations and cluster diagnostics.
+[Databend Studio 0.3.3](https://github.com/dorylab/databend-driver/releases/tag/v0.3.3) adds a guided Stage import for CSV, NDJSON and Parquet, row and field comparisons between FUSE snapshots, and recovery to a new table.
 
-[MongoDB Studio 0.2.1](https://github.com/dorylab/mongodb-studio/releases/tag/v0.2.1) adds read-only document exploration, pipeline previews, schema analysis, index inspection and explain plans.
-
-Both studios require remote data source API v2 (a compatible host) on Apple silicon macOS or glibc Linux x64 and arm64. The legacy catalog is unchanged.
-
-The v4 channel uses a new signing key and requires a Dory build with v4 trust. Earlier clients keep their signed catalogs.
+Install through App Center on Dory 0.42.1 or later on Apple silicon macOS or self-hosted Linux x64 and arm64. Earlier catalog channels are unchanged.
