@@ -1,6 +1,6 @@
 set -euo pipefail
 commit=$(git rev-parse HEAD)
-revision=$(jq -er .revision out/catalog-v4.json)
+revision=$(jq -er .revision out/catalog-v5.json)
 tag="catalog-$revision"
 previous=$(gh release view --json tagName --jq .tagName)
 if [[ "$previous" == "$tag" ]]; then

@@ -3,11 +3,11 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const read = name => JSON.parse(readFileSync('out/' + name + '.json'));
-const catalog = read('catalog-v4');
-const media = read('catalog-media-v4');
+const catalog = read('catalog-v5');
+const media = read('catalog-media-v5');
 assert.equal(catalog.schemaVersion, 2);
 assert.equal(media.schemaVersion, 2);
-assert(Number.isSafeInteger(catalog.revision) && catalog.revision >= 6);
+assert(Number.isSafeInteger(catalog.revision) && catalog.revision >= 9);
 assert.equal(catalog.revision, media.revision);
 const targets = new Set();
 const repositories = new Map([

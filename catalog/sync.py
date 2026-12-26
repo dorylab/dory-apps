@@ -93,7 +93,7 @@ def sync(catalog, media):
 
 
 if __name__ == '__main__':
-    paths = [root / ('catalog' + suffix + '-v4.json') for suffix in ('', '-media')]
+    paths = [root / ('catalog' + suffix + '-v5.json') for suffix in ('', '-media')]
     docs = [json.loads(path.read_bytes()) for path in paths]
     live = subprocess.check_output(['gh', 'release', 'view', '--json', 'tagName', '--jq', '.tagName'], text=True).strip()
     if live == 'catalog-' + str(docs[0]['revision']):

@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const key = createPrivateKey(process.env.CATALOG_SIGNING_KEY);
 const publicKey = readFileSync('catalog-v4-public.pem');
 if (key.asymmetricKeyType !== 'ed25519') throw Error('Unexpected signing key type');
-for (const name of ['catalog-v4', 'catalog-media-v4']) {
+for (const name of ['catalog-v5', 'catalog-media-v5']) {
     const file = 'out/' + name + '.json';
     const data = readFileSync(file);
     const signature = sign(null, data, key);

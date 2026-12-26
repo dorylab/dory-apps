@@ -34,7 +34,7 @@ jobs:
           if ! git diff --quiet -- catalog; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add catalog/catalog-v4.json catalog/catalog-media-v4.json catalog/notes.md
+            git add catalog/catalog-v5.json catalog/catalog-media-v5.json catalog/notes.md
             git commit -m 'Sync verified Studio releases'
             git push origin HEAD:main
           fi
@@ -55,9 +55,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir out
-          gh release download catalog-5 -D out
+          gh release download catalog-8 -D out
           (cd out && sha256sum --strict --check ../catalog/legacy.sha256 && rm SHA256SUMS)
-          cp catalog/catalog-v4.json catalog/catalog-media-v4.json catalog-v4-public.pem out/
+          cmp catalog-v4-public.pem out/catalog-v4-public.pem
+          cp catalog/catalog-v5.json catalog/catalog-media-v5.json out/
           node catalog/verify.mjs
       - name: Sign and verify both documents
         env:

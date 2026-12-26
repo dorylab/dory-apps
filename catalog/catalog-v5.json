@@ -1,0 +1,1356 @@
+{
+  "schemaVersion": 2,
+  "revision": 9,
+  "apps": [
+    {
+      "id": "dory.discover",
+      "name": "Log Viewer",
+      "publisher": "dorylab",
+      "version": "0.4.1",
+      "backend": {
+        "runtime": "javascript",
+        "abiVersion": 1,
+        "entry": "backend/index.js",
+        "contract": "backend/contract.json",
+        "methods": {
+          "searchEvents": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.read"
+            ]
+          },
+          "getHistogram": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.aggregate"
+            ]
+          },
+          "getTopValues": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.aggregate"
+            ]
+          },
+          "getSurroundingLogs": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.read"
+            ]
+          },
+          "getSameTrace": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.read"
+            ]
+          },
+          "findLatestEvent": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.read"
+            ]
+          }
+        }
+      },
+      "platform": "darwin",
+      "arch": "arm64",
+      "apiVersion": 1,
+      "size": 248419,
+      "sha256": "1a19b9f709e90462a2254cb1ef9eb8f6ff05485495045867ed03eb5e542152ff",
+      "contentSha256": "ad6354d5b0a336b3651bd66c9841e0710305f6b7704562c70b4597b652ac2032",
+      "contractSha256": "99c4ef04517486451fea5f33ee07b785863c04e9925db40188411d1c6e9df5b0",
+      "url": "https://github.com/dorylab/dory-apps/releases/download/catalog-4/log-viewer-0.4.1-darwin-arm64.doryapp",
+      "description": "Search and inspect logs from ClickHouse, Apache Doris, DuckDB and StarRocks.",
+      "changelog": "The app now appears as Log Viewer in App Center, the connection sidebar and the workspace. Your views, filters and permissions stay the same.",
+      "screenshot": "https://github.com/dorylab/dory-apps/releases/download/catalog-4/log-viewer-logs.png",
+      "type": "connection",
+      "target": {
+        "drivers": [
+          "clickhouse",
+          "doris",
+          "duckdb",
+          "starrocks"
+        ]
+      },
+      "permissions": [
+        "schema.read",
+        "data.read",
+        "data.aggregate",
+        "views.manage",
+        "workspace.openSqlConsole"
+      ]
+    },
+    {
+      "id": "dory.discover",
+      "name": "Log Viewer",
+      "publisher": "dorylab",
+      "version": "0.4.1",
+      "backend": {
+        "runtime": "javascript",
+        "abiVersion": 1,
+        "entry": "backend/index.js",
+        "contract": "backend/contract.json",
+        "methods": {
+          "searchEvents": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.read"
+            ]
+          },
+          "getHistogram": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.aggregate"
+            ]
+          },
+          "getTopValues": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.aggregate"
+            ]
+          },
+          "getSurroundingLogs": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.read"
+            ]
+          },
+          "getSameTrace": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.read"
+            ]
+          },
+          "findLatestEvent": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.read"
+            ]
+          }
+        }
+      },
+      "platform": "linux",
+      "arch": "x64",
+      "apiVersion": 1,
+      "size": 248442,
+      "sha256": "0c72064f88ad72d29c2357cd69878e8d7c803c79e885905b8c639874147375ac",
+      "contentSha256": "85d2ee67e10b8a27056b5a624b64fe52b9b6c5fb7124181aa4f7dd8a8a78bbac",
+      "contractSha256": "99c4ef04517486451fea5f33ee07b785863c04e9925db40188411d1c6e9df5b0",
+      "url": "https://github.com/dorylab/dory-apps/releases/download/catalog-4/log-viewer-0.4.1-linux-x64.doryapp",
+      "description": "Search and inspect logs from ClickHouse, Apache Doris, DuckDB and StarRocks.",
+      "changelog": "The app now appears as Log Viewer in App Center, the connection sidebar and the workspace. Your views, filters and permissions stay the same.",
+      "screenshot": "https://github.com/dorylab/dory-apps/releases/download/catalog-4/log-viewer-logs.png",
+      "type": "connection",
+      "target": {
+        "drivers": [
+          "clickhouse",
+          "doris",
+          "duckdb",
+          "starrocks"
+        ]
+      },
+      "permissions": [
+        "schema.read",
+        "data.read",
+        "data.aggregate",
+        "views.manage",
+        "workspace.openSqlConsole"
+      ]
+    },
+    {
+      "id": "dory.discover",
+      "name": "Log Viewer",
+      "publisher": "dorylab",
+      "version": "0.4.1",
+      "backend": {
+        "runtime": "javascript",
+        "abiVersion": 1,
+        "entry": "backend/index.js",
+        "contract": "backend/contract.json",
+        "methods": {
+          "searchEvents": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.read"
+            ]
+          },
+          "getHistogram": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.aggregate"
+            ]
+          },
+          "getTopValues": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.aggregate"
+            ]
+          },
+          "getSurroundingLogs": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.read"
+            ]
+          },
+          "getSameTrace": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.read"
+            ]
+          },
+          "findLatestEvent": {
+            "views": [
+              "discover"
+            ],
+            "permissions": [
+              "data.read"
+            ]
+          }
+        }
+      },
+      "platform": "linux",
+      "arch": "arm64",
+      "apiVersion": 1,
+      "size": 248442,
+      "sha256": "0c72064f88ad72d29c2357cd69878e8d7c803c79e885905b8c639874147375ac",
+      "contentSha256": "85d2ee67e10b8a27056b5a624b64fe52b9b6c5fb7124181aa4f7dd8a8a78bbac",
+      "contractSha256": "99c4ef04517486451fea5f33ee07b785863c04e9925db40188411d1c6e9df5b0",
+      "url": "https://github.com/dorylab/dory-apps/releases/download/catalog-4/log-viewer-0.4.1-linux-arm64.doryapp",
+      "description": "Search and inspect logs from ClickHouse, Apache Doris, DuckDB and StarRocks.",
+      "changelog": "The app now appears as Log Viewer in App Center, the connection sidebar and the workspace. Your views, filters and permissions stay the same.",
+      "screenshot": "https://github.com/dorylab/dory-apps/releases/download/catalog-4/log-viewer-logs.png",
+      "type": "connection",
+      "target": {
+        "drivers": [
+          "clickhouse",
+          "doris",
+          "duckdb",
+          "starrocks"
+        ]
+      },
+      "permissions": [
+        "schema.read",
+        "data.read",
+        "data.aggregate",
+        "views.manage",
+        "workspace.openSqlConsole"
+      ]
+    },
+    {
+      "id": "dory.lancedb-studio",
+      "name": "LanceDB Studio",
+      "publisher": "dorylab",
+      "version": "1.2.0",
+      "minHostVersion": "0.40.1",
+      "backend": {
+        "runtime": "javascript",
+        "abiVersion": 1,
+        "entry": "backend/index.js",
+        "contract": "backend/contract.json",
+        "methods": {
+          "listDatasets": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "catalog.list"
+            ]
+          },
+          "getDatasetPage": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "getRecordDetails": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "findSimilar": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read"
+            ],
+            "driverMethods": [
+              "searchSimilar"
+            ]
+          },
+          "getVersions": {
+            "views": [
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "listVersions"
+            ]
+          },
+          "describeSnapshot": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "describeSnapshot"
+            ]
+          },
+          "queryRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "queryRows"
+            ]
+          },
+          "readRow": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "readRow"
+            ]
+          },
+          "searchRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "searchRows"
+            ]
+          },
+          "analyzeRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "analyzeRows"
+            ]
+          },
+          "listSaved": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "saveItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read",
+              "kv.write"
+            ]
+          },
+          "deleteItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.write"
+            ]
+          },
+          "exportRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "exportRows"
+            ]
+          },
+          "getReplay": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "listModels": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.models.read"
+            ]
+          },
+          "embedQuery": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.embed",
+              "data.export"
+            ]
+          },
+          "rerankRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.rerank",
+              "data.export"
+            ],
+            "driverMethods": [
+              "readRerankFields"
+            ]
+          }
+        }
+      },
+      "platform": "darwin",
+      "arch": "arm64",
+      "apiVersion": 1,
+      "size": 116127617,
+      "sha256": "a061b013af629bdc74cc5c13dfe0ecb5fe7deed62aef1577fd1689266b6178d1",
+      "contentSha256": "a11aa13a1d5dc7e5bbbd5d25132c1e8d5021c24123e9c771330a813e0077f212",
+      "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
+      "url": "https://github.com/dorylab/lancedb-studio/releases/download/v1.2.0/dory.lancedb-studio-1.2.0-darwin-arm64.doryapp",
+      "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
+      "changelog": "https://github.com/dorylab/lancedb-studio/releases/tag/v1.2.0",
+      "type": "datasource",
+      "driverId": "lancedb",
+      "driverName": "LanceDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "sql.query"
+      ],
+      "methods": [
+        "searchSimilar",
+        "listVersions",
+        "describeSnapshot",
+        "queryRows",
+        "readRow",
+        "searchRows",
+        "analyzeRows",
+        "snapshotSqlPage",
+        "exportRows",
+        "objectStorage",
+        "readRerankFields",
+        "workWrite_insert",
+        "workWrite_update",
+        "workWrite_delete"
+      ],
+      "screenshot": "https://github.com/dorylab/dory-apps/releases/download/catalog-5/studio-gallery.png"
+    },
+    {
+      "id": "dory.lancedb-studio",
+      "name": "LanceDB Studio",
+      "publisher": "dorylab",
+      "version": "1.2.0",
+      "minHostVersion": "0.40.1",
+      "backend": {
+        "runtime": "javascript",
+        "abiVersion": 1,
+        "entry": "backend/index.js",
+        "contract": "backend/contract.json",
+        "methods": {
+          "listDatasets": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "catalog.list"
+            ]
+          },
+          "getDatasetPage": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "getRecordDetails": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "findSimilar": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read"
+            ],
+            "driverMethods": [
+              "searchSimilar"
+            ]
+          },
+          "getVersions": {
+            "views": [
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "listVersions"
+            ]
+          },
+          "describeSnapshot": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "describeSnapshot"
+            ]
+          },
+          "queryRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "queryRows"
+            ]
+          },
+          "readRow": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "readRow"
+            ]
+          },
+          "searchRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "searchRows"
+            ]
+          },
+          "analyzeRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "analyzeRows"
+            ]
+          },
+          "listSaved": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "saveItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read",
+              "kv.write"
+            ]
+          },
+          "deleteItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.write"
+            ]
+          },
+          "exportRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "exportRows"
+            ]
+          },
+          "getReplay": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "listModels": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.models.read"
+            ]
+          },
+          "embedQuery": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.embed",
+              "data.export"
+            ]
+          },
+          "rerankRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.rerank",
+              "data.export"
+            ],
+            "driverMethods": [
+              "readRerankFields"
+            ]
+          }
+        }
+      },
+      "platform": "linux",
+      "arch": "arm64",
+      "apiVersion": 1,
+      "size": 123891130,
+      "sha256": "0d4e9fd693f49b08d66f74c57adba05e384e9d6b037b528c94579edd6585723b",
+      "contentSha256": "b1e0e9b2f5cdd2e595c7d297cc0e00f86f44a9e3e5ad946da9ece91c5944d0be",
+      "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
+      "url": "https://github.com/dorylab/lancedb-studio/releases/download/v1.2.0/dory.lancedb-studio-1.2.0-linux-arm64.doryapp",
+      "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
+      "changelog": "https://github.com/dorylab/lancedb-studio/releases/tag/v1.2.0",
+      "type": "datasource",
+      "driverId": "lancedb",
+      "driverName": "LanceDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "sql.query"
+      ],
+      "methods": [
+        "searchSimilar",
+        "listVersions",
+        "describeSnapshot",
+        "queryRows",
+        "readRow",
+        "searchRows",
+        "analyzeRows",
+        "snapshotSqlPage",
+        "exportRows",
+        "objectStorage",
+        "readRerankFields",
+        "workWrite_insert",
+        "workWrite_update",
+        "workWrite_delete"
+      ],
+      "screenshot": "https://github.com/dorylab/dory-apps/releases/download/catalog-5/studio-gallery.png"
+    },
+    {
+      "id": "dory.lancedb-studio",
+      "name": "LanceDB Studio",
+      "publisher": "dorylab",
+      "version": "1.2.0",
+      "minHostVersion": "0.40.1",
+      "backend": {
+        "runtime": "javascript",
+        "abiVersion": 1,
+        "entry": "backend/index.js",
+        "contract": "backend/contract.json",
+        "methods": {
+          "listDatasets": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "catalog.list"
+            ]
+          },
+          "getDatasetPage": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "getRecordDetails": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "findSimilar": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read"
+            ],
+            "driverMethods": [
+              "searchSimilar"
+            ]
+          },
+          "getVersions": {
+            "views": [
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "listVersions"
+            ]
+          },
+          "describeSnapshot": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "describeSnapshot"
+            ]
+          },
+          "queryRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "queryRows"
+            ]
+          },
+          "readRow": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "readRow"
+            ]
+          },
+          "searchRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "searchRows"
+            ]
+          },
+          "analyzeRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "analyzeRows"
+            ]
+          },
+          "listSaved": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "saveItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read",
+              "kv.write"
+            ]
+          },
+          "deleteItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.write"
+            ]
+          },
+          "exportRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "exportRows"
+            ]
+          },
+          "getReplay": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "listModels": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.models.read"
+            ]
+          },
+          "embedQuery": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.embed",
+              "data.export"
+            ]
+          },
+          "rerankRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.rerank",
+              "data.export"
+            ],
+            "driverMethods": [
+              "readRerankFields"
+            ]
+          }
+        }
+      },
+      "platform": "linux",
+      "arch": "x64",
+      "apiVersion": 1,
+      "size": 92419302,
+      "sha256": "4accaffa30298198cbf8d8fe4c738cf8e53756e7fed1fdc03c10b03a837af490",
+      "contentSha256": "e8652f9e91010e5104f9765063b7824e9082a46c2e5c94213138ab0cb2191250",
+      "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
+      "url": "https://github.com/dorylab/lancedb-studio/releases/download/v1.2.0/dory.lancedb-studio-1.2.0-linux-x64.doryapp",
+      "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
+      "changelog": "https://github.com/dorylab/lancedb-studio/releases/tag/v1.2.0",
+      "type": "datasource",
+      "driverId": "lancedb",
+      "driverName": "LanceDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "sql.query"
+      ],
+      "methods": [
+        "searchSimilar",
+        "listVersions",
+        "describeSnapshot",
+        "queryRows",
+        "readRow",
+        "searchRows",
+        "analyzeRows",
+        "snapshotSqlPage",
+        "exportRows",
+        "objectStorage",
+        "readRerankFields",
+        "workWrite_insert",
+        "workWrite_update",
+        "workWrite_delete"
+      ],
+      "screenshot": "https://github.com/dorylab/dory-apps/releases/download/catalog-5/studio-gallery.png"
+    },
+    {
+      "id": "dory.elasticsearch-studio",
+      "name": "Elasticsearch Studio",
+      "publisher": "dory",
+      "version": "0.3.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "apiVersion": 2,
+      "size": 1427501,
+      "sha256": "5eff5212556fda575266fccfef358dc884a8378ce6b8b4f30a11995d5c695db6",
+      "contentSha256": "c4a0be46d2be051de9cbaf91d331248b3494c3c74c2a3b32e3c06eb13389227d",
+      "url": "https://github.com/dorylab/elasticsearch-studio/releases/download/v0.3.0/dory.elasticsearch-studio-0.3.0-darwin-arm64.doryapp",
+      "description": "Explore logs, compare search relevance and inspect Elasticsearch indices. Work can search and request single-document changes.",
+      "changelog": "https://github.com/dorylab/elasticsearch-studio/releases/tag/v0.3.0",
+      "type": "datasource",
+      "driverId": "elasticsearch",
+      "driverName": "Elasticsearch",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan"
+      ],
+      "methods": [
+        "listResources",
+        "getMapping",
+        "getSettings",
+        "search",
+        "nextPage",
+        "closeCursor",
+        "fieldCaps",
+        "clusterHealth",
+        "clusterNodes",
+        "clusterShards",
+        "compareSearch",
+        "explainHit",
+        "analyzeText",
+        "profileSearch",
+        "getDocument",
+        "workWrite_insert",
+        "workWrite_update",
+        "workWrite_delete"
+      ],
+      "screenshot": "https://github.com/dorylab/elasticsearch-studio/releases/download/v0.3.0/workspace.png"
+    },
+    {
+      "id": "dory.elasticsearch-studio",
+      "name": "Elasticsearch Studio",
+      "publisher": "dory",
+      "version": "0.3.0",
+      "platform": "linux",
+      "arch": "x64",
+      "apiVersion": 2,
+      "size": 1427665,
+      "sha256": "618780e06c23d132c7024c037925e5188ea970b5edbbfd15a1d2b4ed55b99c51",
+      "contentSha256": "f34ebdadd0277447896ed2b578613ea7e7ad9e88223a69f8be0a371be8bec07c",
+      "url": "https://github.com/dorylab/elasticsearch-studio/releases/download/v0.3.0/dory.elasticsearch-studio-0.3.0-linux-x64.doryapp",
+      "description": "Explore logs, compare search relevance and inspect Elasticsearch indices. Work can search and request single-document changes.",
+      "changelog": "https://github.com/dorylab/elasticsearch-studio/releases/tag/v0.3.0",
+      "type": "datasource",
+      "driverId": "elasticsearch",
+      "driverName": "Elasticsearch",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan"
+      ],
+      "methods": [
+        "listResources",
+        "getMapping",
+        "getSettings",
+        "search",
+        "nextPage",
+        "closeCursor",
+        "fieldCaps",
+        "clusterHealth",
+        "clusterNodes",
+        "clusterShards",
+        "compareSearch",
+        "explainHit",
+        "analyzeText",
+        "profileSearch",
+        "getDocument",
+        "workWrite_insert",
+        "workWrite_update",
+        "workWrite_delete"
+      ],
+      "screenshot": "https://github.com/dorylab/elasticsearch-studio/releases/download/v0.3.0/workspace.png"
+    },
+    {
+      "id": "dory.elasticsearch-studio",
+      "name": "Elasticsearch Studio",
+      "publisher": "dory",
+      "version": "0.3.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "apiVersion": 2,
+      "size": 1427665,
+      "sha256": "4557f352fd2cf66ec82739a6fe1d2c1336674ac5c74682a8ab696c46d55713f6",
+      "contentSha256": "3ec84db27d48b9c395465bc9596ec641a6b3f8b68e2344983441d5c1cc152d80",
+      "url": "https://github.com/dorylab/elasticsearch-studio/releases/download/v0.3.0/dory.elasticsearch-studio-0.3.0-linux-arm64.doryapp",
+      "description": "Explore logs, compare search relevance and inspect Elasticsearch indices. Work can search and request single-document changes.",
+      "changelog": "https://github.com/dorylab/elasticsearch-studio/releases/tag/v0.3.0",
+      "type": "datasource",
+      "driverId": "elasticsearch",
+      "driverName": "Elasticsearch",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan"
+      ],
+      "methods": [
+        "listResources",
+        "getMapping",
+        "getSettings",
+        "search",
+        "nextPage",
+        "closeCursor",
+        "fieldCaps",
+        "clusterHealth",
+        "clusterNodes",
+        "clusterShards",
+        "compareSearch",
+        "explainHit",
+        "analyzeText",
+        "profileSearch",
+        "getDocument",
+        "workWrite_insert",
+        "workWrite_update",
+        "workWrite_delete"
+      ],
+      "screenshot": "https://github.com/dorylab/elasticsearch-studio/releases/download/v0.3.0/workspace.png"
+    },
+    {
+      "id": "dory.mongodb-studio",
+      "name": "MongoDB Studio",
+      "publisher": "dory",
+      "version": "0.3.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "apiVersion": 2,
+      "size": 2174248,
+      "sha256": "77c352e77ed05ac89194fa99c322be3af06f2c99df7635f80a09a648b084dafa",
+      "contentSha256": "313162c40718fe3cd1bab7ff761a49575dc335cccce5a43c8797c3309b472a99",
+      "url": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/dory.mongodb-studio-0.3.0-darwin-arm64.doryapp",
+      "description": "Browse MongoDB documents, build aggregation pipelines and inspect schemas. Work can read collections and request single-document changes.",
+      "changelog": "https://github.com/dorylab/mongodb-studio/releases/tag/v0.3.0",
+      "type": "datasource",
+      "driverId": "mongodb",
+      "driverName": "MongoDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan"
+      ],
+      "methods": [
+        "listDatabases",
+        "listCollections",
+        "find",
+        "aggregate",
+        "inferSchema",
+        "listIndexes",
+        "nextPage",
+        "closeCursor",
+        "explain",
+        "overview",
+        "performance",
+        "previewStage",
+        "workListDatabases",
+        "getDocument",
+        "workWrite_insert",
+        "workWrite_update",
+        "workWrite_delete"
+      ],
+      "screenshot": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/workspace.png"
+    },
+    {
+      "id": "dory.mongodb-studio",
+      "name": "MongoDB Studio",
+      "publisher": "dory",
+      "version": "0.3.0",
+      "platform": "linux",
+      "arch": "x64",
+      "apiVersion": 2,
+      "size": 2173488,
+      "sha256": "7b8d21adbc893f61c456a8616c27f57769527d5e83d2352823b697881dc9be6d",
+      "contentSha256": "f3e23cbf2a2bfac27b4f3287a435e3699a5e1dcd18897412460978748207c8a1",
+      "url": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/dory.mongodb-studio-0.3.0-linux-x64.doryapp",
+      "description": "Browse MongoDB documents, build aggregation pipelines and inspect schemas. Work can read collections and request single-document changes.",
+      "changelog": "https://github.com/dorylab/mongodb-studio/releases/tag/v0.3.0",
+      "type": "datasource",
+      "driverId": "mongodb",
+      "driverName": "MongoDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan"
+      ],
+      "methods": [
+        "listDatabases",
+        "listCollections",
+        "find",
+        "aggregate",
+        "inferSchema",
+        "listIndexes",
+        "nextPage",
+        "closeCursor",
+        "explain",
+        "overview",
+        "performance",
+        "previewStage",
+        "workListDatabases",
+        "getDocument",
+        "workWrite_insert",
+        "workWrite_update",
+        "workWrite_delete"
+      ],
+      "screenshot": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/workspace.png"
+    },
+    {
+      "id": "dory.mongodb-studio",
+      "name": "MongoDB Studio",
+      "publisher": "dory",
+      "version": "0.3.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "apiVersion": 2,
+      "size": 2173488,
+      "sha256": "d3b78ae743ad55576fc0aa434276c59226dd28d294ce2e50d8724eee75a4f6cf",
+      "contentSha256": "cf3ad64b2b3b704c3551590afebe4ce4acd903d529ff9a2aadcc7f1cef3659b5",
+      "url": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/dory.mongodb-studio-0.3.0-linux-arm64.doryapp",
+      "description": "Browse MongoDB documents, build aggregation pipelines and inspect schemas. Work can read collections and request single-document changes.",
+      "changelog": "https://github.com/dorylab/mongodb-studio/releases/tag/v0.3.0",
+      "type": "datasource",
+      "driverId": "mongodb",
+      "driverName": "MongoDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan"
+      ],
+      "methods": [
+        "listDatabases",
+        "listCollections",
+        "find",
+        "aggregate",
+        "inferSchema",
+        "listIndexes",
+        "nextPage",
+        "closeCursor",
+        "explain",
+        "overview",
+        "performance",
+        "previewStage",
+        "workListDatabases",
+        "getDocument",
+        "workWrite_insert",
+        "workWrite_update",
+        "workWrite_delete"
+      ],
+      "screenshot": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/workspace.png"
+    },
+    {
+      "id": "dory.databend-studio",
+      "name": "Databend Studio",
+      "publisher": "dorylab",
+      "version": "0.3.4",
+      "minHostVersion": "0.42.2",
+      "platform": "darwin",
+      "arch": "arm64",
+      "apiVersion": 2,
+      "size": 640657,
+      "sha256": "7cd333b4fd10f2803bc6a8fe381c5746eb5edbf8ad53b07fb61b25d61e0b0328",
+      "contentSha256": "cb6920f05c41f8305845042050dcbdf93c3ac799dfd75602782a33a4d083559e",
+      "url": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/dory.databend-studio-0.3.4-darwin-arm64.doryapp",
+      "description": "Import Stage files and compare FUSE snapshots. Connect through Dory with SSH tunnels, custom CA certificates or mutual TLS. Requires Dory 0.42.2 or later.",
+      "changelog": "https://github.com/dorylab/databend-driver/releases/tag/v0.3.4",
+      "type": "datasource",
+      "driverId": "databend",
+      "driverName": "Databend",
+      "capabilities": [
+        "catalog.databases",
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "sql.execute",
+        "sql.write"
+      ],
+      "methods": [
+        "sqlRead_info",
+        "sqlRead_csvFormats",
+        "sqlRead_stages",
+        "sqlRead_files",
+        "sqlRead_inspect",
+        "sqlRead_snapshots",
+        "sqlRead_snapshot",
+        "sqlRead_diff",
+        "sqlRead_history",
+        "sqlWrite_create",
+        "sqlWrite_copy",
+        "sqlWrite_restore",
+        "sqlWrite_beginUpload",
+        "sqlWrite_chunk",
+        "sqlWrite_finishUpload",
+        "sqlWrite_cancelUpload"
+      ],
+      "screenshot": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/time-travel.png"
+    },
+    {
+      "id": "dory.databend-studio",
+      "name": "Databend Studio",
+      "publisher": "dorylab",
+      "version": "0.3.4",
+      "minHostVersion": "0.42.2",
+      "platform": "linux",
+      "arch": "x64",
+      "apiVersion": 2,
+      "size": 640541,
+      "sha256": "f6bff42dd897d9ee828227b1c4fef61ade6caf938782dbf8c246dd0bdb90f6fe",
+      "contentSha256": "6e6a9c830931039454846dccb806ea4a3380624b57d496253e714e3ffc4b1b55",
+      "url": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/dory.databend-studio-0.3.4-linux-x64.doryapp",
+      "description": "Import Stage files and compare FUSE snapshots. Connect through Dory with SSH tunnels, custom CA certificates or mutual TLS. Requires Dory 0.42.2 or later.",
+      "changelog": "https://github.com/dorylab/databend-driver/releases/tag/v0.3.4",
+      "type": "datasource",
+      "driverId": "databend",
+      "driverName": "Databend",
+      "capabilities": [
+        "catalog.databases",
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "sql.execute",
+        "sql.write"
+      ],
+      "methods": [
+        "sqlRead_info",
+        "sqlRead_csvFormats",
+        "sqlRead_stages",
+        "sqlRead_files",
+        "sqlRead_inspect",
+        "sqlRead_snapshots",
+        "sqlRead_snapshot",
+        "sqlRead_diff",
+        "sqlRead_history",
+        "sqlWrite_create",
+        "sqlWrite_copy",
+        "sqlWrite_restore",
+        "sqlWrite_beginUpload",
+        "sqlWrite_chunk",
+        "sqlWrite_finishUpload",
+        "sqlWrite_cancelUpload"
+      ],
+      "screenshot": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/time-travel.png"
+    },
+    {
+      "id": "dory.databend-studio",
+      "name": "Databend Studio",
+      "publisher": "dorylab",
+      "version": "0.3.4",
+      "minHostVersion": "0.42.2",
+      "platform": "linux",
+      "arch": "arm64",
+      "apiVersion": 2,
+      "size": 640541,
+      "sha256": "68cb47f7ef7083436f2c54542287bf5137acaacea27de61bd13e9b360a6ac143",
+      "contentSha256": "76d1913f817553eb44791c979709393dabcf62ab95af88bbeb47db6454c9ae8b",
+      "url": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/dory.databend-studio-0.3.4-linux-arm64.doryapp",
+      "description": "Import Stage files and compare FUSE snapshots. Connect through Dory with SSH tunnels, custom CA certificates or mutual TLS. Requires Dory 0.42.2 or later.",
+      "changelog": "https://github.com/dorylab/databend-driver/releases/tag/v0.3.4",
+      "type": "datasource",
+      "driverId": "databend",
+      "driverName": "Databend",
+      "capabilities": [
+        "catalog.databases",
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "sql.execute",
+        "sql.write"
+      ],
+      "methods": [
+        "sqlRead_info",
+        "sqlRead_csvFormats",
+        "sqlRead_stages",
+        "sqlRead_files",
+        "sqlRead_inspect",
+        "sqlRead_snapshots",
+        "sqlRead_snapshot",
+        "sqlRead_diff",
+        "sqlRead_history",
+        "sqlWrite_create",
+        "sqlWrite_copy",
+        "sqlWrite_restore",
+        "sqlWrite_beginUpload",
+        "sqlWrite_chunk",
+        "sqlWrite_finishUpload",
+        "sqlWrite_cancelUpload"
+      ],
+      "screenshot": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/time-travel.png"
+    }
+  ]
+}
