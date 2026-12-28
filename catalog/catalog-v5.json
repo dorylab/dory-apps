@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 9,
+  "revision": 10,
   "apps": [
     {
       "id": "dory.discover",
@@ -1089,16 +1089,16 @@
       "id": "dory.mongodb-studio",
       "name": "MongoDB Studio",
       "publisher": "dory",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "platform": "darwin",
       "arch": "arm64",
       "apiVersion": 2,
-      "size": 2174248,
-      "sha256": "77c352e77ed05ac89194fa99c322be3af06f2c99df7635f80a09a648b084dafa",
-      "contentSha256": "313162c40718fe3cd1bab7ff761a49575dc335cccce5a43c8797c3309b472a99",
-      "url": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/dory.mongodb-studio-0.3.0-darwin-arm64.doryapp",
+      "size": 2174260,
+      "sha256": "4bb5c61be4c2d1486d9f0f7b170a00efc953d5c20787b325fe99cbcec30ade03",
+      "contentSha256": "ae1b187449ff9e1d295763e05cdc9e5e9c3829e844687a0cae95fc241bd4f63b",
+      "url": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.1/dory.mongodb-studio-0.3.1-darwin-arm64.doryapp",
       "description": "Browse MongoDB documents, build aggregation pipelines and inspect schemas. Work can read collections and request single-document changes.",
-      "changelog": "https://github.com/dorylab/mongodb-studio/releases/tag/v0.3.0",
+      "changelog": "https://github.com/dorylab/mongodb-studio/releases/tag/v0.3.1",
       "type": "datasource",
       "driverId": "mongodb",
       "driverName": "MongoDB",
@@ -1126,22 +1126,22 @@
         "workWrite_update",
         "workWrite_delete"
       ],
-      "screenshot": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/workspace.png"
+      "screenshot": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.1/workspace.png"
     },
     {
       "id": "dory.mongodb-studio",
       "name": "MongoDB Studio",
       "publisher": "dory",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "platform": "linux",
       "arch": "x64",
       "apiVersion": 2,
-      "size": 2173488,
-      "sha256": "7b8d21adbc893f61c456a8616c27f57769527d5e83d2352823b697881dc9be6d",
-      "contentSha256": "f3e23cbf2a2bfac27b4f3287a435e3699a5e1dcd18897412460978748207c8a1",
-      "url": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/dory.mongodb-studio-0.3.0-linux-x64.doryapp",
+      "size": 2173498,
+      "sha256": "a386dd990c3088a7de7708f8f55729d2457d8d556f97dd53cfe4daa8cb007e80",
+      "contentSha256": "1e375f57a8e0c52d5782fe38c52e70b830668c3277de14435631c15fe0e82a47",
+      "url": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.1/dory.mongodb-studio-0.3.1-linux-x64.doryapp",
       "description": "Browse MongoDB documents, build aggregation pipelines and inspect schemas. Work can read collections and request single-document changes.",
-      "changelog": "https://github.com/dorylab/mongodb-studio/releases/tag/v0.3.0",
+      "changelog": "https://github.com/dorylab/mongodb-studio/releases/tag/v0.3.1",
       "type": "datasource",
       "driverId": "mongodb",
       "driverName": "MongoDB",
@@ -1169,22 +1169,22 @@
         "workWrite_update",
         "workWrite_delete"
       ],
-      "screenshot": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/workspace.png"
+      "screenshot": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.1/workspace.png"
     },
     {
       "id": "dory.mongodb-studio",
       "name": "MongoDB Studio",
       "publisher": "dory",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "platform": "linux",
       "arch": "arm64",
       "apiVersion": 2,
-      "size": 2173488,
-      "sha256": "d3b78ae743ad55576fc0aa434276c59226dd28d294ce2e50d8724eee75a4f6cf",
-      "contentSha256": "cf3ad64b2b3b704c3551590afebe4ce4acd903d529ff9a2aadcc7f1cef3659b5",
-      "url": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/dory.mongodb-studio-0.3.0-linux-arm64.doryapp",
+      "size": 2173501,
+      "sha256": "e955d8721bfd9bc4e51e92d8dbcd702c1af52969f83be62dc22628a84b8a9ec2",
+      "contentSha256": "7100fb8f7eaef2bc9d68306912b3ab1429c5fa4f70f59f2f485c25ebda900f6b",
+      "url": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.1/dory.mongodb-studio-0.3.1-linux-arm64.doryapp",
       "description": "Browse MongoDB documents, build aggregation pipelines and inspect schemas. Work can read collections and request single-document changes.",
-      "changelog": "https://github.com/dorylab/mongodb-studio/releases/tag/v0.3.0",
+      "changelog": "https://github.com/dorylab/mongodb-studio/releases/tag/v0.3.1",
       "type": "datasource",
       "driverId": "mongodb",
       "driverName": "MongoDB",
@@ -1212,7 +1212,7 @@
         "workWrite_update",
         "workWrite_delete"
       ],
-      "screenshot": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.0/workspace.png"
+      "screenshot": "https://github.com/dorylab/mongodb-studio/releases/download/v0.3.1/workspace.png"
     },
     {
       "id": "dory.databend-studio",
