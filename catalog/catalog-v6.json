@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 11,
+  "revision": 12,
   "apps": [
     {
       "id": "dory.discover",
@@ -274,690 +274,6 @@
         "views.manage",
         "workspace.openSqlConsole"
       ]
-    },
-    {
-      "id": "dory.lancedb-studio",
-      "name": "LanceDB Studio",
-      "publisher": "dorylab",
-      "version": "1.3.0",
-      "minHostVersion": "0.40.1",
-      "backend": {
-        "runtime": "javascript",
-        "abiVersion": 1,
-        "entry": "backend/index.js",
-        "contract": "backend/contract.json",
-        "methods": {
-          "listDatasets": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "catalog.list"
-            ]
-          },
-          "getDatasetPage": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "schema.read",
-              "data.scan"
-            ]
-          },
-          "getRecordDetails": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "schema.read",
-              "data.scan"
-            ]
-          },
-          "findSimilar": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "schema.read"
-            ],
-            "driverMethods": [
-              "searchSimilar"
-            ]
-          },
-          "getVersions": {
-            "views": [
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "listVersions"
-            ]
-          },
-          "describeSnapshot": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "describeSnapshot"
-            ]
-          },
-          "queryRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "queryRows"
-            ]
-          },
-          "readRow": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "readRow"
-            ]
-          },
-          "searchRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "searchRows"
-            ]
-          },
-          "analyzeRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "analyzeRows"
-            ]
-          },
-          "listSaved": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "kv.read"
-            ]
-          },
-          "saveItem": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "kv.read",
-              "kv.write"
-            ]
-          },
-          "deleteItem": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "kv.write"
-            ]
-          },
-          "exportRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "exportRows"
-            ]
-          },
-          "getReplay": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "kv.read"
-            ]
-          },
-          "listModels": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "ai.models.read"
-            ]
-          },
-          "embedQuery": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "ai.embed",
-              "data.export"
-            ]
-          },
-          "rerankRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "ai.rerank",
-              "data.export"
-            ],
-            "driverMethods": [
-              "readRerankFields"
-            ]
-          }
-        }
-      },
-      "platform": "darwin",
-      "arch": "arm64",
-      "apiVersion": 1,
-      "size": 116127651,
-      "sha256": "840325109564660c31812ff16d18af185049487768faaa3e69aa2b268bc95e3a",
-      "contentSha256": "6cbc3bbf76df6f73682e180b0f0b817e7432ee47dbcfc53a11bdfce4de667672",
-      "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
-      "url": "https://github.com/dorylab/lancedb-studio/releases/download/v1.3.0/dory.lancedb-studio-1.3.0-darwin-arm64.doryapp",
-      "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
-      "changelog": "https://github.com/dorylab/lancedb-studio/releases/tag/v1.3.0",
-      "type": "datasource",
-      "driverId": "lancedb",
-      "driverName": "LanceDB",
-      "capabilities": [
-        "catalog.list",
-        "schema.read",
-        "data.scan",
-        "sql.query",
-        "data.query",
-        "data.insert",
-        "data.update",
-        "data.delete",
-        "data.snapshots"
-      ],
-      "methods": [
-        "searchSimilar",
-        "listVersions",
-        "describeSnapshot",
-        "queryRows",
-        "readRow",
-        "searchRows",
-        "analyzeRows",
-        "snapshotSqlPage",
-        "exportRows",
-        "objectStorage",
-        "readRerankFields"
-      ],
-      "screenshot": "https://github.com/dorylab/lancedb-studio/releases/download/v1.3.0/studio-gallery.png"
-    },
-    {
-      "id": "dory.lancedb-studio",
-      "name": "LanceDB Studio",
-      "publisher": "dorylab",
-      "version": "1.3.0",
-      "minHostVersion": "0.40.1",
-      "backend": {
-        "runtime": "javascript",
-        "abiVersion": 1,
-        "entry": "backend/index.js",
-        "contract": "backend/contract.json",
-        "methods": {
-          "listDatasets": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "catalog.list"
-            ]
-          },
-          "getDatasetPage": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "schema.read",
-              "data.scan"
-            ]
-          },
-          "getRecordDetails": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "schema.read",
-              "data.scan"
-            ]
-          },
-          "findSimilar": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "schema.read"
-            ],
-            "driverMethods": [
-              "searchSimilar"
-            ]
-          },
-          "getVersions": {
-            "views": [
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "listVersions"
-            ]
-          },
-          "describeSnapshot": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "describeSnapshot"
-            ]
-          },
-          "queryRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "queryRows"
-            ]
-          },
-          "readRow": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "readRow"
-            ]
-          },
-          "searchRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "searchRows"
-            ]
-          },
-          "analyzeRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "analyzeRows"
-            ]
-          },
-          "listSaved": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "kv.read"
-            ]
-          },
-          "saveItem": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "kv.read",
-              "kv.write"
-            ]
-          },
-          "deleteItem": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "kv.write"
-            ]
-          },
-          "exportRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "exportRows"
-            ]
-          },
-          "getReplay": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "kv.read"
-            ]
-          },
-          "listModels": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "ai.models.read"
-            ]
-          },
-          "embedQuery": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "ai.embed",
-              "data.export"
-            ]
-          },
-          "rerankRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "ai.rerank",
-              "data.export"
-            ],
-            "driverMethods": [
-              "readRerankFields"
-            ]
-          }
-        }
-      },
-      "platform": "linux",
-      "arch": "arm64",
-      "apiVersion": 1,
-      "size": 123891085,
-      "sha256": "bd64f988d3db1c1a4766d854872495d01983d934c6df0081a18fb71089ef9630",
-      "contentSha256": "3834d58bbdb5f1f8b8e909d0ed19ce0216eca22c833addf5a7eacf8439e8394d",
-      "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
-      "url": "https://github.com/dorylab/lancedb-studio/releases/download/v1.3.0/dory.lancedb-studio-1.3.0-linux-arm64.doryapp",
-      "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
-      "changelog": "https://github.com/dorylab/lancedb-studio/releases/tag/v1.3.0",
-      "type": "datasource",
-      "driverId": "lancedb",
-      "driverName": "LanceDB",
-      "capabilities": [
-        "catalog.list",
-        "schema.read",
-        "data.scan",
-        "sql.query",
-        "data.query",
-        "data.insert",
-        "data.update",
-        "data.delete",
-        "data.snapshots"
-      ],
-      "methods": [
-        "searchSimilar",
-        "listVersions",
-        "describeSnapshot",
-        "queryRows",
-        "readRow",
-        "searchRows",
-        "analyzeRows",
-        "snapshotSqlPage",
-        "exportRows",
-        "objectStorage",
-        "readRerankFields"
-      ],
-      "screenshot": "https://github.com/dorylab/lancedb-studio/releases/download/v1.3.0/studio-gallery.png"
-    },
-    {
-      "id": "dory.lancedb-studio",
-      "name": "LanceDB Studio",
-      "publisher": "dorylab",
-      "version": "1.3.0",
-      "minHostVersion": "0.40.1",
-      "backend": {
-        "runtime": "javascript",
-        "abiVersion": 1,
-        "entry": "backend/index.js",
-        "contract": "backend/contract.json",
-        "methods": {
-          "listDatasets": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "catalog.list"
-            ]
-          },
-          "getDatasetPage": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "schema.read",
-              "data.scan"
-            ]
-          },
-          "getRecordDetails": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "schema.read",
-              "data.scan"
-            ]
-          },
-          "findSimilar": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "schema.read"
-            ],
-            "driverMethods": [
-              "searchSimilar"
-            ]
-          },
-          "getVersions": {
-            "views": [
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "listVersions"
-            ]
-          },
-          "describeSnapshot": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "describeSnapshot"
-            ]
-          },
-          "queryRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "queryRows"
-            ]
-          },
-          "readRow": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "readRow"
-            ]
-          },
-          "searchRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "searchRows"
-            ]
-          },
-          "analyzeRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "analyzeRows"
-            ]
-          },
-          "listSaved": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "kv.read"
-            ]
-          },
-          "saveItem": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "kv.read",
-              "kv.write"
-            ]
-          },
-          "deleteItem": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "kv.write"
-            ]
-          },
-          "exportRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [],
-            "driverMethods": [
-              "exportRows"
-            ]
-          },
-          "getReplay": {
-            "views": [
-              "datasets"
-            ],
-            "permissions": [
-              "kv.read"
-            ]
-          },
-          "listModels": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "ai.models.read"
-            ]
-          },
-          "embedQuery": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "ai.embed",
-              "data.export"
-            ]
-          },
-          "rerankRows": {
-            "views": [
-              "datasets",
-              "versions"
-            ],
-            "permissions": [
-              "ai.rerank",
-              "data.export"
-            ],
-            "driverMethods": [
-              "readRerankFields"
-            ]
-          }
-        }
-      },
-      "platform": "linux",
-      "arch": "x64",
-      "apiVersion": 1,
-      "size": 92419357,
-      "sha256": "180836cf1dc18c5a87a59c03bca5fa83a539ba964f3cbf728841bd294cb97c60",
-      "contentSha256": "c906b9a2ad73671e0cfea15c72237f56abf2da319d3898811dda7b3ee78c1dd3",
-      "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
-      "url": "https://github.com/dorylab/lancedb-studio/releases/download/v1.3.0/dory.lancedb-studio-1.3.0-linux-x64.doryapp",
-      "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
-      "changelog": "https://github.com/dorylab/lancedb-studio/releases/tag/v1.3.0",
-      "type": "datasource",
-      "driverId": "lancedb",
-      "driverName": "LanceDB",
-      "capabilities": [
-        "catalog.list",
-        "schema.read",
-        "data.scan",
-        "sql.query",
-        "data.query",
-        "data.insert",
-        "data.update",
-        "data.delete",
-        "data.snapshots"
-      ],
-      "methods": [
-        "searchSimilar",
-        "listVersions",
-        "describeSnapshot",
-        "queryRows",
-        "readRow",
-        "searchRows",
-        "analyzeRows",
-        "snapshotSqlPage",
-        "exportRows",
-        "objectStorage",
-        "readRerankFields"
-      ],
-      "screenshot": "https://github.com/dorylab/lancedb-studio/releases/download/v1.3.0/studio-gallery.png"
     },
     {
       "id": "dory.elasticsearch-studio",
@@ -1354,6 +670,690 @@
         "sqlWrite_cancelUpload"
       ],
       "screenshot": "https://github.com/dorylab/databend-driver/releases/download/v0.3.4/time-travel.png"
+    },
+    {
+      "id": "dory.lancedb-studio",
+      "type": "datasource",
+      "name": "LanceDB Studio",
+      "publisher": "dorylab",
+      "version": "1.4.0",
+      "apiVersion": 1,
+      "minHostVersion": "0.40.1",
+      "backend": {
+        "runtime": "javascript",
+        "abiVersion": 1,
+        "entry": "backend/index.js",
+        "contract": "backend/contract.json",
+        "methods": {
+          "listDatasets": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "catalog.list"
+            ]
+          },
+          "getDatasetPage": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "getRecordDetails": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "findSimilar": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read"
+            ],
+            "driverMethods": [
+              "searchSimilar"
+            ]
+          },
+          "getVersions": {
+            "views": [
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "listVersions"
+            ]
+          },
+          "describeSnapshot": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "describeSnapshot"
+            ]
+          },
+          "queryRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "queryRows"
+            ]
+          },
+          "readRow": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "readRow"
+            ]
+          },
+          "searchRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "searchRows"
+            ]
+          },
+          "analyzeRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "analyzeRows"
+            ]
+          },
+          "listSaved": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "saveItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read",
+              "kv.write"
+            ]
+          },
+          "deleteItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.write"
+            ]
+          },
+          "exportRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "exportRows"
+            ]
+          },
+          "getReplay": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "listModels": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.models.read"
+            ]
+          },
+          "embedQuery": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.embed",
+              "data.export"
+            ]
+          },
+          "rerankRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.rerank",
+              "data.export"
+            ],
+            "driverMethods": [
+              "readRerankFields"
+            ]
+          }
+        }
+      },
+      "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
+      "platform": "darwin",
+      "arch": "arm64",
+      "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
+      "driverId": "lancedb",
+      "driverName": "LanceDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "sql.query",
+        "data.query",
+        "data.insert",
+        "data.update",
+        "data.delete",
+        "data.snapshots"
+      ],
+      "methods": [
+        "searchSimilar",
+        "listVersions",
+        "describeSnapshot",
+        "queryRows",
+        "readRow",
+        "searchRows",
+        "analyzeRows",
+        "snapshotSqlPage",
+        "exportRows",
+        "objectStorage",
+        "readRerankFields"
+      ],
+      "size": 116255478,
+      "sha256": "6293de7bdd1bf3cb99ab1a5e164bafc1aff7ee950cc31bdbc129c5b0c3e7c647",
+      "contentSha256": "b7de1f44b50ed61c38a60b802bf3601fceebab4689e800958b1853731055023e",
+      "url": "https://github.com/dorylab/lancedb-studio/releases/download/v1.4.0/dory.lancedb-studio-1.4.0-darwin-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/lancedb-studio/releases/tag/v1.4.0",
+      "screenshot": "https://github.com/dorylab/lancedb-studio/releases/download/v1.4.0/studio-gallery.png"
+    },
+    {
+      "id": "dory.lancedb-studio",
+      "type": "datasource",
+      "name": "LanceDB Studio",
+      "publisher": "dorylab",
+      "version": "1.4.0",
+      "apiVersion": 1,
+      "minHostVersion": "0.40.1",
+      "backend": {
+        "runtime": "javascript",
+        "abiVersion": 1,
+        "entry": "backend/index.js",
+        "contract": "backend/contract.json",
+        "methods": {
+          "listDatasets": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "catalog.list"
+            ]
+          },
+          "getDatasetPage": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "getRecordDetails": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "findSimilar": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read"
+            ],
+            "driverMethods": [
+              "searchSimilar"
+            ]
+          },
+          "getVersions": {
+            "views": [
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "listVersions"
+            ]
+          },
+          "describeSnapshot": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "describeSnapshot"
+            ]
+          },
+          "queryRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "queryRows"
+            ]
+          },
+          "readRow": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "readRow"
+            ]
+          },
+          "searchRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "searchRows"
+            ]
+          },
+          "analyzeRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "analyzeRows"
+            ]
+          },
+          "listSaved": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "saveItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read",
+              "kv.write"
+            ]
+          },
+          "deleteItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.write"
+            ]
+          },
+          "exportRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "exportRows"
+            ]
+          },
+          "getReplay": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "listModels": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.models.read"
+            ]
+          },
+          "embedQuery": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.embed",
+              "data.export"
+            ]
+          },
+          "rerankRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.rerank",
+              "data.export"
+            ],
+            "driverMethods": [
+              "readRerankFields"
+            ]
+          }
+        }
+      },
+      "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
+      "platform": "linux",
+      "arch": "x64",
+      "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
+      "driverId": "lancedb",
+      "driverName": "LanceDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "sql.query",
+        "data.query",
+        "data.insert",
+        "data.update",
+        "data.delete",
+        "data.snapshots"
+      ],
+      "methods": [
+        "searchSimilar",
+        "listVersions",
+        "describeSnapshot",
+        "queryRows",
+        "readRow",
+        "searchRows",
+        "analyzeRows",
+        "snapshotSqlPage",
+        "exportRows",
+        "objectStorage",
+        "readRerankFields"
+      ],
+      "size": 92548178,
+      "sha256": "2c0c70ce802f53ed99b007219615ec3b77939d28ca9f6489e73a4b12ad6d8852",
+      "contentSha256": "6bea4b4dace5e58805547f90ed0aed00900ae81ac76758e593931229f0e0439a",
+      "url": "https://github.com/dorylab/lancedb-studio/releases/download/v1.4.0/dory.lancedb-studio-1.4.0-linux-x64.doryapp",
+      "changelog": "https://github.com/dorylab/lancedb-studio/releases/tag/v1.4.0",
+      "screenshot": "https://github.com/dorylab/lancedb-studio/releases/download/v1.4.0/studio-gallery.png"
+    },
+    {
+      "id": "dory.lancedb-studio",
+      "type": "datasource",
+      "name": "LanceDB Studio",
+      "publisher": "dorylab",
+      "version": "1.4.0",
+      "apiVersion": 1,
+      "minHostVersion": "0.40.1",
+      "backend": {
+        "runtime": "javascript",
+        "abiVersion": 1,
+        "entry": "backend/index.js",
+        "contract": "backend/contract.json",
+        "methods": {
+          "listDatasets": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "catalog.list"
+            ]
+          },
+          "getDatasetPage": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "getRecordDetails": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read",
+              "data.scan"
+            ]
+          },
+          "findSimilar": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "schema.read"
+            ],
+            "driverMethods": [
+              "searchSimilar"
+            ]
+          },
+          "getVersions": {
+            "views": [
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "listVersions"
+            ]
+          },
+          "describeSnapshot": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "describeSnapshot"
+            ]
+          },
+          "queryRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "queryRows"
+            ]
+          },
+          "readRow": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "readRow"
+            ]
+          },
+          "searchRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "searchRows"
+            ]
+          },
+          "analyzeRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "analyzeRows"
+            ]
+          },
+          "listSaved": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "saveItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.read",
+              "kv.write"
+            ]
+          },
+          "deleteItem": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "kv.write"
+            ]
+          },
+          "exportRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [],
+            "driverMethods": [
+              "exportRows"
+            ]
+          },
+          "getReplay": {
+            "views": [
+              "datasets"
+            ],
+            "permissions": [
+              "kv.read"
+            ]
+          },
+          "listModels": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.models.read"
+            ]
+          },
+          "embedQuery": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.embed",
+              "data.export"
+            ]
+          },
+          "rerankRows": {
+            "views": [
+              "datasets",
+              "versions"
+            ],
+            "permissions": [
+              "ai.rerank",
+              "data.export"
+            ],
+            "driverMethods": [
+              "readRerankFields"
+            ]
+          }
+        }
+      },
+      "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
+      "platform": "linux",
+      "arch": "arm64",
+      "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
+      "driverId": "lancedb",
+      "driverName": "LanceDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "sql.query",
+        "data.query",
+        "data.insert",
+        "data.update",
+        "data.delete",
+        "data.snapshots"
+      ],
+      "methods": [
+        "searchSimilar",
+        "listVersions",
+        "describeSnapshot",
+        "queryRows",
+        "readRow",
+        "searchRows",
+        "analyzeRows",
+        "snapshotSqlPage",
+        "exportRows",
+        "objectStorage",
+        "readRerankFields"
+      ],
+      "size": 124019369,
+      "sha256": "15ba39a3e9110b2e6afbe8beb5bd3a7deb14f94a62d4fb189abad82bb17d6065",
+      "contentSha256": "f8375b988b0ae9ea96efb595cf621deb131ddde5863b2e3712f5feef10d41d5d",
+      "url": "https://github.com/dorylab/lancedb-studio/releases/download/v1.4.0/dory.lancedb-studio-1.4.0-linux-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/lancedb-studio/releases/tag/v1.4.0",
+      "screenshot": "https://github.com/dorylab/lancedb-studio/releases/download/v1.4.0/studio-gallery.png"
     }
   ]
 }
