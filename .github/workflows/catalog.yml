@@ -6,11 +6,11 @@ on:
     inputs:
       sync:
         type: boolean
-        description: Check both Studio repositories for attested releases
+        description: Check the three Studio repositories for attested releases
         default: true
   push:
     branches: [main]
-    paths: ['catalog/*.json']
+    paths: ['catalog/catalog-v6.json', 'catalog/catalog-media-v6.json']
 permissions:
   contents: write
 concurrency:
@@ -34,7 +34,7 @@ jobs:
           if ! git diff --quiet -- catalog; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add catalog/catalog-v5.json catalog/catalog-media-v5.json catalog/notes.md
+            git add catalog/catalog-v6.json catalog/catalog-media-v6.json catalog/notes.md
             git commit -m 'Sync verified Studio releases'
             git push origin HEAD:main
           fi
@@ -55,10 +55,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir out
-          gh release download catalog-8 -D out
+          gh release download catalog-10 -D out
           (cd out && sha256sum --strict --check ../catalog/legacy.sha256 && rm SHA256SUMS)
           cmp catalog-v4-public.pem out/catalog-v4-public.pem
-          cp catalog/catalog-v5.json catalog/catalog-media-v5.json out/
+          cp catalog/catalog-v6.json catalog/catalog-media-v6.json out/
           node catalog/verify.mjs
       - name: Sign and verify both documents
         env:

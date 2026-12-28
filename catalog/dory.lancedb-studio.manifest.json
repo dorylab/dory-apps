@@ -1,0 +1,277 @@
+{
+    "id": "dory.lancedb-studio",
+    "name": "LanceDB Studio",
+    "publisher": "dorylab",
+    "version": "1.3.0",
+    "minHostVersion": "0.40.1",
+    "backend": {
+        "runtime": "javascript",
+        "abiVersion": 1,
+        "entry": "backend/index.js",
+        "contract": "backend/contract.json",
+        "methods": {
+            "listDatasets": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [
+                    "catalog.list"
+                ]
+            },
+            "getDatasetPage": {
+                "views": [
+                    "datasets"
+                ],
+                "permissions": [
+                    "schema.read",
+                    "data.scan"
+                ]
+            },
+            "getRecordDetails": {
+                "views": [
+                    "datasets"
+                ],
+                "permissions": [
+                    "schema.read",
+                    "data.scan"
+                ]
+            },
+            "findSimilar": {
+                "views": [
+                    "datasets"
+                ],
+                "permissions": [
+                    "schema.read"
+                ],
+                "driverMethods": [
+                    "searchSimilar"
+                ]
+            },
+            "getVersions": {
+                "views": [
+                    "versions"
+                ],
+                "permissions": [],
+                "driverMethods": [
+                    "listVersions"
+                ]
+            },
+            "describeSnapshot": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [],
+                "driverMethods": [
+                    "describeSnapshot"
+                ]
+            },
+            "queryRows": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [],
+                "driverMethods": [
+                    "queryRows"
+                ]
+            },
+            "readRow": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [],
+                "driverMethods": [
+                    "readRow"
+                ]
+            },
+            "searchRows": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [],
+                "driverMethods": [
+                    "searchRows"
+                ]
+            },
+            "analyzeRows": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [],
+                "driverMethods": [
+                    "analyzeRows"
+                ]
+            },
+            "listSaved": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [
+                    "kv.read"
+                ]
+            },
+            "saveItem": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [
+                    "kv.read",
+                    "kv.write"
+                ]
+            },
+            "deleteItem": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [
+                    "kv.write"
+                ]
+            },
+            "exportRows": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [],
+                "driverMethods": [
+                    "exportRows"
+                ]
+            },
+            "getReplay": {
+                "views": [
+                    "datasets"
+                ],
+                "permissions": [
+                    "kv.read"
+                ]
+            },
+            "listModels": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [
+                    "ai.models.read"
+                ]
+            },
+            "embedQuery": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [
+                    "ai.embed",
+                    "data.export"
+                ]
+            },
+            "rerankRows": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [
+                    "ai.rerank",
+                    "data.export"
+                ],
+                "driverMethods": [
+                    "readRerankFields"
+                ]
+            }
+        }
+    },
+    "schemaVersion": 2,
+    "apiVersion": 1,
+    "ui": {
+        "root": "frontend/out",
+        "entry": "/"
+    },
+    "type": "datasource",
+    "driver": {
+        "capabilities": [
+            "catalog.list",
+            "schema.read",
+            "data.scan",
+            "sql.query",
+            "data.query",
+            "data.insert",
+            "data.update",
+            "data.delete",
+            "data.snapshots"
+        ],
+        "methods": [
+            "searchSimilar",
+            "listVersions",
+            "describeSnapshot",
+            "queryRows",
+            "readRow",
+            "searchRows",
+            "analyzeRows",
+            "snapshotSqlPage",
+            "exportRows",
+            "objectStorage",
+            "readRerankFields"
+        ],
+        "reads": [
+            {
+                "method": "listVersions",
+                "description": "List versions for {table}. The highest version is the latest."
+            },
+            {
+                "method": "queryRows",
+                "description": "Read {table, version, offset:0, limit:10, columns:[...], filter?:[{column, op:\"eq\", value:\"...\"}]} using the latest listVersions version. Results include rowId strings, distinct from application ids and offsets. Inspect the exact row before changes."
+            }
+        ],
+        "id": "lancedb",
+        "name": "LanceDB",
+        "entry": "driver/index.cjs",
+        "fields": [
+            {
+                "key": "directory",
+                "kind": "directory",
+                "required": true
+            }
+        ]
+    },
+    "workspace": {
+        "mode": "composed",
+        "defaultView": "datasets",
+        "views": [
+            {
+                "id": "datasets",
+                "title": "Datasets",
+                "titleI18n": {
+                    "zh": "数据集",
+                    "ja": "データセット",
+                    "es": "Conjuntos de datos"
+                },
+                "path": "/datasets/"
+            },
+            {
+                "id": "versions",
+                "title": "Versions",
+                "titleI18n": {
+                    "zh": "历史版本",
+                    "ja": "バージョン履歴",
+                    "es": "Versiones"
+                },
+                "path": "/versions/"
+            },
+            {
+                "id": "sql",
+                "builtin": "dory.sql-console"
+            },
+            {
+                "id": "explorer",
+                "builtin": "dory.explorer"
+            }
+        ]
+    }
+}

@@ -36,9 +36,11 @@ def inspect_archive(path, entry, release):
                 continue
             name = item.name
             total += item.size
-            check(item.isfile() and total <= 256 * 1024**2 and name.isascii()
+            check(item.isfile() and item.size <= 384 * 1024**2 and total <= (640 if 'backend' in entry else 256) * 1024**2 and name.isascii()
                   and name not in hashes and not {'', '.', '..'}.intersection(name.split('/'))
-                  and (name == 'dory.manifest.json' or name.startswith(('assets/', 'driver/', 'frontend/out/'))),
+                  and (name == 'dory.manifest.json'
+                       or ('backend' in entry and name in ('backend/index.js', 'backend/contract.json'))
+                       or name.startswith(('assets/', 'driver/', 'frontend/out/'))),
                   'Invalid package file')
             data = archive.extractfile(item).read()
             hashes[name] = digest(data)
@@ -49,6 +51,13 @@ def inspect_archive(path, entry, release):
     expected = json.loads((root / (entry['id'] + '.manifest.json')).read_bytes())
     expected['version'] = version(release)
     check(manifest == expected, 'Manifest or permission changes need review')
+    check(manifest.get('backend') == entry.get('backend'), 'Backend changes need review')
+    if 'backend' in entry:
+        check('backend/index.js' in hashes and hashes.get('backend/contract.json') == entry['contractSha256'],
+              'Backend contract changes need review')
+    driver = manifest['driver']
+    check(driver['id'] == entry['driverId'] and driver['name'] == entry['driverName'], 'Driver identity changed')
+    entry.update(capabilities=driver['capabilities'], methods=driver['methods'])
     check(json.loads(files['assets/dory-target.json']) == {k: entry[k] for k in ('platform', 'arch')}, 'Wrong target')
     check('driver/index.cjs' in hashes and 'frontend/out/index.html' in hashes, 'Incomplete package')
     content = ''.join(json.dumps([n, hashes[n]], separators=(',', ':')) + '\n' for n in sorted(hashes))
@@ -57,7 +66,7 @@ def inspect_archive(path, entry, release):
 
 def sync(catalog, media):
     notes = []
-    for name in ('elasticsearch-studio', 'mongodb-studio'):
+    for name in ('elasticsearch-studio', 'mongodb-studio', 'lancedb-studio'):
         repo = 'dorylab/' + name
         release = json.loads(subprocess.check_output(['gh', 'api', 'repos/' + repo + '/releases/latest']))
         entries = [e for e in catalog['apps'] if e['id'] == 'dory.' + name]
@@ -93,11 +102,15 @@ def sync(catalog, media):
 
 
 if __name__ == '__main__':
-    paths = [root / ('catalog' + suffix + '-v5.json') for suffix in ('', '-media')]
-    docs = [json.loads(path.read_bytes()) for path in paths]
+    paths = [root / ('catalog' + suffix + '-v6.json') for suffix in ('', '-media')]
+    bootstrap = not any(path.exists() for path in paths)
+    inputs = [root / path.name.replace('-v6', '-v5') for path in paths] if bootstrap else paths
+    docs = [json.loads(path.read_bytes()) for path in inputs]
     live = subprocess.check_output(['gh', 'release', 'view', '--json', 'tagName', '--jq', '.tagName'], text=True).strip()
     if live == 'catalog-' + str(docs[0]['revision']):
         updates = sync(*docs)
+        if bootstrap:
+            check(len(updates) == 3, 'Wait for all three initial record driver releases')
         if updates:
             for path, doc in zip(paths, docs):
                 doc['revision'] += 1
