@@ -1,0 +1,61 @@
+{
+  "dory.databend-studio": {
+    "manual": true,
+    "publisher": "dorylab",
+    "repository": "dorylab/databend-driver"
+  },
+  "dory.discover": {
+    "manual": true,
+    "publisher": "dorylab",
+    "repository": "dorylab/dory-apps"
+  },
+  "dory.elasticsearch-studio": {
+    "description": "Explore logs, compare search relevance and inspect Elasticsearch indices. Work can search and request single-document changes.",
+    "id": "dory.elasticsearch-studio",
+    "manifestSha256": "5338c35674bb0cf7b1ab5873745fb00687eac19007bc3bd66b8ce20d2d694cee",
+    "publisher": "dory",
+    "repository": "dorylab/elasticsearch-studio",
+    "screenshots": [
+      "workspace.png"
+    ],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "b34633f5a5fcf4d462a7e811c9a4019aae4f80a423f9e3b1b23653a8a44add7d"
+  },
+  "dory.lancedb-studio": {
+    "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
+    "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
+    "id": "dory.lancedb-studio",
+    "manifestSha256": "7d8f37212ddacca7898c52aefa76e2d7140b1781e256d787e18892dd8b30ff54",
+    "publisher": "dorylab",
+    "repository": "dorylab/lancedb-studio",
+    "screenshots": [
+      "studio-gallery.png",
+      "studio-similar.png",
+      "studio-embeddings.png",
+      "playground.png",
+      "studio-table.png",
+      "studio-sql.png",
+      "studio-sql-save.png",
+      "studio-history.png",
+      "studio-filter.png",
+      "studio-filter-dark.png",
+      "studio-explorer.png",
+      "studio-versions.png"
+    ],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "bc6e2552614cb5a0efc3bafb9ad153dd16d1ed5b6de5a0361bcffbb3e0fefb6d"
+  },
+  "dory.mongodb-studio": {
+    "description": "Browse MongoDB documents, build aggregation pipelines and inspect schemas. Work can read collections and request single-document changes.",
+    "id": "dory.mongodb-studio",
+    "manifestSha256": "991f68f52022c05fc1908be1a80d44cb719a1f600d7497743ca64a76cce088da",
+    "publisher": "dory",
+    "repository": "dorylab/mongodb-studio",
+    "screenshots": [
+      "workspace.png",
+      "pipeline.png"
+    ],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "b34633f5a5fcf4d462a7e811c9a4019aae4f80a423f9e3b1b23653a8a44add7d"
+  }
+}

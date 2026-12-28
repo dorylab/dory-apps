@@ -6,8 +6,12 @@ on:
     inputs:
       sync:
         type: boolean
-        description: Check the three Studio repositories for attested releases
+        description: Check approved repositories for attested releases
         default: true
+      review:
+        type: string
+        description: Approve a reviewed data source request using the app-id@fingerprint from catalog/review.py
+        required: false
   push:
     branches: [main]
     paths: ['catalog/catalog-v6.json', 'catalog/catalog-media-v6.json']
@@ -18,24 +22,30 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.sync)
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.sync || inputs.review != '')
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     outputs:
       publish: ${{ steps.update.outputs.publish }}
       commit: ${{ steps.update.outputs.commit }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Test registration and release checks
+        run: python3 -B -m unittest discover -s catalog
       - id: update
         env:
           GH_TOKEN: ${{ github.token }}
+          REVIEW_TOKEN: ${{ inputs.review }}
         run: |
-          python3 catalog/sync.py
+          python3 -B catalog/sync.py
           if ! git diff --quiet -- catalog; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add catalog/catalog-v6.json catalog/catalog-media-v6.json catalog/notes.md
-            git commit -m 'Sync verified Studio releases'
+            if [[ -n "$REVIEW_TOKEN" ]]; then
+              git add catalog/registry.json "catalog/${REVIEW_TOKEN%@*}.manifest.json"
+            fi
+            git commit -m 'Sync verified data source releases'
             git push origin HEAD:main
           fi
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -59,6 +69,7 @@ jobs:
           (cd out && sha256sum --strict --check ../catalog/legacy.sha256 && rm SHA256SUMS)
           cmp catalog-v4-public.pem out/catalog-v4-public.pem
           cp catalog/catalog-v6.json catalog/catalog-media-v6.json out/
+          python3 -B -c 'from catalog.review import load_registry; load_registry()'
           node catalog/verify.mjs
       - name: Sign and verify both documents
         env:

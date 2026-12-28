@@ -7,14 +7,14 @@ Install apps through **App Center** in Dory 0.40.0 or later. Desktop supports Ap
 | App | Version | What it does |
 | --- | --- | --- |
 | Log Viewer | [0.4.1](https://github.com/dorylab/dory-apps/releases/tag/catalog-4) | Explore logs, filter by severity and compare events on ClickHouse, Apache Doris, DuckDB or StarRocks. |
-| LanceDB Studio | [1.3.0](https://github.com/dorylab/lancedb-studio/releases/tag/v1.3.0) | Compare vector retrieval, visualize embeddings and run read-only SQL over pinned snapshots. Includes a native driver. |
-| Elasticsearch Studio | [0.4.0](https://github.com/dorylab/elasticsearch-studio/releases/tag/v0.4.0) | Explore logs, compare search rankings and inspect cluster health. |
-| MongoDB Studio | [0.4.0](https://github.com/dorylab/mongodb-studio/releases/tag/v0.4.0) | Browse documents, preview pipelines and review query plans. |
+| LanceDB Studio | [Latest release](https://github.com/dorylab/lancedb-studio/releases/latest) | Compare vector retrieval, visualize embeddings and run read-only SQL over pinned snapshots. Includes a native driver. |
+| Elasticsearch Studio | [Latest release](https://github.com/dorylab/elasticsearch-studio/releases/latest) | Explore logs, compare search rankings and inspect cluster health. |
+| MongoDB Studio | [Latest release](https://github.com/dorylab/mongodb-studio/releases/latest) | Browse documents, preview pipelines and review query plans. |
 | Databend Studio | [0.3.4](https://github.com/dorylab/databend-driver/releases/tag/v0.3.4) | Import Stage files, compare snapshot rows and restore historical data over Dory-managed SSH and TLS connections. |
 
 Databend Studio 0.3.4 requires Dory 0.42.2 or later. See the [Studio guide](https://github.com/dorylab/databend-driver/blob/v0.3.4/studio/README.md) for access requirements and row comparison limits.
 
-LanceDB Studio 1.3.0, Elasticsearch Studio 0.4.0 and MongoDB Studio 0.4.0 use standard record operations and require a host with the v6 App Center catalog. Hosts on v5 retain LanceDB Studio 1.2.0, Elasticsearch Studio 0.3.0 and MongoDB Studio 0.3.1. Work can read approved connections and request single-record inserts, updates and deletes. Review changes in **Ask before writing** mode. LanceDB writes require a local table and the current table version. Object storage and snapshot SQL stay read-only.
+Starting with LanceDB Studio 1.3.0, Elasticsearch Studio 0.4.0 and MongoDB Studio 0.4.0, these apps use standard record operations and require a host with the v6 App Center catalog. Hosts on v5 retain LanceDB Studio 1.2.0, Elasticsearch Studio 0.3.0 and MongoDB Studio 0.3.1. Work can read approved connections and request single-record inserts, updates and deletes. Review changes in **Ask before writing** mode. LanceDB writes require a local table and the current table version. Object storage and snapshot SQL stay read-only.
 
 Dory 0.43.0 and other v4 clients retain LanceDB Studio 1.1.1, Elasticsearch Studio 0.2.1 and MongoDB Studio 0.2.1. Dory 0.41.1 continues to use v2.
 
@@ -24,15 +24,16 @@ LanceDB Studio 1.2.0 opens pinned table versions in the native Dory SQL Console.
 
 ## Developer Kit
 
-Use Node.js 24 and npm. Run the following in a fresh directory.
+Download the [portable App Kit 1.1.0](https://github.com/dorylab/dory-apps/releases/download/app-kit-v1.1.0/Dory-App-Kit-1.1.0.zip). It includes six npm packages, localized documentation and the [Agent Skill](https://github.com/dorylab/skills). With Node.js 24 and npm, run the following from a fresh directory. Third-party dependencies may require an internet connection.
 
 ```sh
-npx @getdory/create-app@1.0.0 my-events --template event-explorer --backend typescript --yes
-cd my-events
-npm run preview
+node /path/to/kit/create.mjs my-db --template remote-driver --yes
+cd my-db
+npm test
+npm run check
 ```
 
-The [portable kit](https://github.com/dorylab/dory-apps/releases/download/catalog-1/Dory-App-Kit-1.0.0.zip) includes six npm packages, localized documentation and the [Agent Skill](https://github.com/dorylab/skills). Third-party dependencies can require an internet connection.
+Choose `directory-driver` for a local directory. Both templates use Dory Explorer on hosts 0.44.0 or later. Edit the database operations in `driver/src/index.ts`.
 
 ## Release verification
 
@@ -50,6 +51,28 @@ Dory verifies the exact bytes of the schema 2 catalog and its media with indepen
 
 The v6, v5 and v4 channels use [the same public key](catalog-v4-public.pem). The earlier channels retain the original key. The release SHA256SUMS asset covers every file except itself. The root SHA256SUMS is the revision 5 baseline.
 
-For Elasticsearch Studio, MongoDB Studio and LanceDB Studio, bump the package and manifest versions on main, then run **Verify and package** on main with **publish** enabled. The catalog checks every 30 minutes or on manual dispatch. Updates require all three GitHub-hosted build attestations from the pinned release commit on main and the same reviewed manifest except for the version. The sync job cannot read the signing secret. For manifest changes, review the new permissions and update the pinned manifest before resuming.
+### Publish a data source
 
-For a reviewed update, edit `catalog/catalog-v6.json` and `catalog/catalog-media-v6.json`, increment their shared revision by one, and update notes.md. A push to main changing these JSON files triggers Publish App Center. It verifies all archives, preserves all signed channels from revision 10, signs both v6 documents through the main-only catalog-signing environment, compares uploaded digests and publishes the draft. Use workflow_dispatch on main to retry. Never put signing credentials in PRs, artifacts or logs.
+1. Use a public GitHub repository with a `main` branch. Set permanent app, publisher and driver IDs in `dory.manifest.json` and a description in `package.json`. Replace the local placeholders, synchronize both versions, and commit the lockfiles. Only include PNGs intended for publication in `docs/`.
+2. On `main`, run **Verify and package** with **publish** enabled. The template tests, packages and attests builds for Apple silicon, Linux x64 and Linux arm64, then creates the versioned GitHub release. Regular pushes and pull requests only test and package.
+3. For the first release, copy the generated `<app-id>.registration.json` and `<app-id>.manifest.json` release assets into `catalog/requests/` in a pull request here. Propose only those files. Applications from other GitHub organizations follow the same process. These requests have no effect on automatic sync.
+4. After approval, bump both versions and publish another release from the same workflow. App Center checks every 30 minutes. Changes to the repository, release workflow, manifest (including permissions, capabilities and minimum host) or backend contract require a new review. Resubmit both files with a new version to update the listing or its screenshot names.
+
+### Review a request
+
+Reviewers check the publisher, release commit, workflow and build scripts, connection fields, permissions, driver methods, backend and media. Check the request against the public release, review the source and confirm ownership independently. Provenance proves where a build came from. The reviewer decides whether the repository and code can be trusted for future versions.
+
+Merge only the two request files. From a trusted, updated checkout of `dorylab/dory-apps` on `main`, run the review command and inspect its output. Supply the exact token it prints to **Publish App Center** on `main` after approval.
+
+```sh
+python3 catalog/review.py example.orders
+gh workflow run catalog.yml --ref main -f review='example.orders@<fingerprint>'
+```
+
+The token binds both files and is public. Authorization comes from the official repository's workflow dispatch and main-branch write permissions. Treat changes to the workflow, scripts, [approved registry](catalog/registry.json), pinned manifests and catalog as privileged release changes. Never merge such changes as part of a registration request. Protect those permissions and never run submitted code with release credentials.
+
+The sync job checks all three packages against GitHub-hosted provenance for the specified commit on `main`, the reviewed workflow hash, manifest, publisher, backend contract and target platform. It records the approval and updates the v6 catalog only after verification. A failed verification leaves the published version available. A separate job signs the catalog and media through the main-only `catalog-signing` environment, compares uploaded digests, and publishes a draft. The sync job and plugin repositories never receive the catalog signing key.
+
+### Maintain the catalog
+
+For a manually managed app, edit `catalog/catalog-v6.json` and `catalog/catalog-media-v6.json`, increment their shared revision by one, and update `catalog/notes.md`. A push to main changing these JSON files triggers **Publish App Center**. It verifies all archives and preserves all signed channels from revision 10. Retry interrupted publications with workflow dispatch on main. Use `--latest=false` for standalone App Kit releases so the latest release URL always serves the catalog.

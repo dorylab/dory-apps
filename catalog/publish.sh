@@ -2,7 +2,7 @@ set -euo pipefail
 commit=$(git rev-parse HEAD)
 revision=$(jq -er .revision out/catalog-v6.json)
 tag="catalog-$revision"
-previous=$(gh release view --json tagName --jq .tagName)
+previous=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
 if [[ "$previous" == "$tag" ]]; then
     gh release download "$tag" -p SHA256SUMS -D "$RUNNER_TEMP"
     cmp out/SHA256SUMS "$RUNNER_TEMP/SHA256SUMS"
