@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 21,
+  "revision": 22,
   "apps": [
     {
       "id": "dory.discover",
@@ -1608,6 +1608,96 @@
       "contentSha256": "34b8453827e672386fb66a82fb779fe2c17fdc6ebc95fd09aee5e2db198bc329",
       "url": "https://github.com/dorylab/pglite-studio/releases/download/v0.1.0/dory.pglite-studio-0.1.0-linux-arm64.doryapp",
       "changelog": "https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.cockroachdb-studio",
+      "type": "datasource",
+      "name": "CockroachDB Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "description": "Read-only CockroachDB data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "cockroachdb",
+      "driverName": "CockroachDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 222775,
+      "sha256": "1ad9ed9169ed9e609bdb5ef6d8fb6d33601369877341457f7a9edb8d3028e1c3",
+      "contentSha256": "8d021c0be6b5247d9e26f6d98d24e052b1f60bf493f2f1f207285c801dd9df9f",
+      "url": "https://github.com/dorylab/cockroachdb-studio/releases/download/v0.1.0/dory.cockroachdb-studio-0.1.0-darwin-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/cockroachdb-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.cockroachdb-studio",
+      "type": "datasource",
+      "name": "CockroachDB Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "x64",
+      "description": "Read-only CockroachDB data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "cockroachdb",
+      "driverName": "CockroachDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 222773,
+      "sha256": "35abee97030420283be3f493f12e504710b23d9149f36bd35dfeef92405735b2",
+      "contentSha256": "c2211db41d99a87f4c1bc2bda24eff010565168df58dfe3420766c4a7f1fd489",
+      "url": "https://github.com/dorylab/cockroachdb-studio/releases/download/v0.1.0/dory.cockroachdb-studio-0.1.0-linux-x64.doryapp",
+      "changelog": "https://github.com/dorylab/cockroachdb-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.cockroachdb-studio",
+      "type": "datasource",
+      "name": "CockroachDB Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "description": "Read-only CockroachDB data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "cockroachdb",
+      "driverName": "CockroachDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 222774,
+      "sha256": "709c88ce32389523d5f6693f31278b9859f82e8a6164a9cf3269796c78a4cc1d",
+      "contentSha256": "7a297e0965b26ce00c6c1540e3d5a7f7f54f0ab91437bafaf764c956854ae321",
+      "url": "https://github.com/dorylab/cockroachdb-studio/releases/download/v0.1.0/dory.cockroachdb-studio-0.1.0-linux-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/cockroachdb-studio/releases/tag/v0.1.0"
     }
   ]
 }

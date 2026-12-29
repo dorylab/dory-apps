@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 21,
+  "revision": 22,
   "apps": [
     {
       "id": "dory.discover",
@@ -193,6 +193,21 @@
     {
       "id": "dory.pglite-studio",
       "sha256": "12e9a473e09b2573eaf525e525747daacf535265fccab11d36e16f46cd94f983",
+      "screenshots": []
+    },
+    {
+      "id": "dory.cockroachdb-studio",
+      "sha256": "1ad9ed9169ed9e609bdb5ef6d8fb6d33601369877341457f7a9edb8d3028e1c3",
+      "screenshots": []
+    },
+    {
+      "id": "dory.cockroachdb-studio",
+      "sha256": "35abee97030420283be3f493f12e504710b23d9149f36bd35dfeef92405735b2",
+      "screenshots": []
+    },
+    {
+      "id": "dory.cockroachdb-studio",
+      "sha256": "709c88ce32389523d5f6693f31278b9859f82e8a6164a9cf3269796c78a4cc1d",
       "screenshots": []
     }
   ]

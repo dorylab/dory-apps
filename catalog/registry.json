@@ -1,4 +1,14 @@
 {
+  "dory.cockroachdb-studio": {
+    "description": "Read-only CockroachDB data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "id": "dory.cockroachdb-studio",
+    "manifestSha256": "b7f9f985b3e399de2f71576fcd655207680b73892ae99cdbda0ba9b27857f6b2",
+    "publisher": "dorylab",
+    "repository": "dorylab/cockroachdb-studio",
+    "screenshots": [],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
+  },
   "dory.databend-studio": {
     "manual": true,
     "publisher": "dorylab",
