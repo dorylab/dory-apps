@@ -27,6 +27,22 @@ Dory 0.43.0 and other v4 clients retain LanceDB Studio 1.1.1, Elasticsearch Stud
 
 LanceDB Studio 1.2.0 opens pinned table versions in the native Dory SQL Console. The v2 catalog retains LanceDB Studio 1.1.1 and the original catalog retains 1.0.0. Updating the host does not change existing connections. See the [Studio guide](https://github.com/dorylab/lancedb-studio/blob/v1.2.0/README.md) for the offline demo and optional model permissions.
 
+## Read-only Studio apps
+
+These data sources require Dory host capability level **0.46.0** or later. They are available in the signed v6 catalog for Apple silicon Macs and self-hosted Linux x64 and ARM64 servers. Dory 0.45.1 cannot install them. For the SQL apps, see [supported read-only queries](https://github.com/dorylab/dory/blob/main/docs/apps/remote-sql.md#read-only-analytics-for-independent-drivers).
+
+| App | Version | Connection |
+| --- | --- | --- |
+| [libSQL Studio](https://github.com/dorylab/libsql-studio) | [0.1.0](https://github.com/dorylab/libsql-studio/releases/tag/v0.1.0) | Remote libSQL over HTTP or HTTPS. Use HTTPS with a token. |
+| [Turso Studio](https://github.com/dorylab/turso-studio) | [0.1.0](https://github.com/dorylab/turso-studio/releases/tag/v0.1.0) | Turso database HTTPS endpoint and API token. |
+| [TiDB Studio](https://github.com/dorylab/tidb-studio) | [0.1.0](https://github.com/dorylab/tidb-studio/releases/tag/v0.1.0) | TiDB over the MySQL protocol. |
+| [OceanBase Studio](https://github.com/dorylab/oceanbase-studio) | [0.1.0](https://github.com/dorylab/oceanbase-studio/releases/tag/v0.1.0) | OceanBase in MySQL mode. |
+| [CockroachDB Studio](https://github.com/dorylab/cockroachdb-studio) | [0.1.0](https://github.com/dorylab/cockroachdb-studio/releases/tag/v0.1.0) | CockroachDB over the PostgreSQL protocol. |
+| [PGlite Studio](https://github.com/dorylab/pglite-studio) | [0.1.0](https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0) | A standalone PGlite Socket service. |
+| [Trino Studio](https://github.com/dorylab/trino-studio) | [0.1.0](https://github.com/dorylab/trino-studio/releases/tag/v0.1.0) | Trino coordinator with catalog and schema selection. |
+| [Presto Studio](https://github.com/dorylab/presto-studio) | [0.1.0](https://github.com/dorylab/presto-studio/releases/tag/v0.1.0) | Presto coordinator with catalog and schema selection. |
+| [Redis Studio](https://github.com/dorylab/redis-studio) | [0.1.0](https://github.com/dorylab/redis-studio/releases/tag/v0.1.0) | Standalone Redis with bounded key previews and inspection of selected keys. |
+
 ## Developer Kit
 
 Download the [portable App Kit 1.2.0](https://github.com/dorylab/dory-apps/releases/download/app-kit-v1.2.0/Dory-App-Kit-1.2.0.zip). It includes six npm packages, localized documentation and the [Agent Skill](https://github.com/dorylab/skills). With Node.js 24 and npm, run the following from a fresh directory. Third-party dependencies may require an internet connection.
