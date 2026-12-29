@@ -1,1 +1,1 @@
-[dory.tidb-studio 0.1.0](https://github.com/dorylab/tidb-studio/releases/tag/v0.1.0)
+Added icons and Explorer screenshots for CockroachDB, libSQL, OceanBase, PGlite, Presto, Redis, TiDB, Trino and Turso Studio. The galleries also show SQL queries and charts for the eight SQL drivers and the key schema for Redis. Plugin packages and compatibility requirements are unchanged.

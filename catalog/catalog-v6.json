@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 29,
+  "revision": 30,
   "apps": [
     {
       "id": "dory.discover",
@@ -1426,7 +1426,8 @@
       "sha256": "48dc6f801f3253e6224d809c54788e37cd40ccd3570afd85908c23b0d27009d2",
       "contentSha256": "6a8cacd0e17a54f0a4c3ed2b903ad20ac543132ae6085c564cce6126d24b5b3b",
       "url": "https://github.com/dorylab/redis-studio/releases/download/v0.1.0/dory.redis-studio-0.1.0-darwin-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/explorer.png"
     },
     {
       "id": "dory.redis-studio",
@@ -1454,7 +1455,8 @@
       "sha256": "8efbd40ddaeb35d257d018b51dd70e9f60b71042c78b6398ae3b3dbe8c4b06a5",
       "contentSha256": "af20cdb9c0584059f9b8592c80695168a89c780b20030de2f74598ef4af86023",
       "url": "https://github.com/dorylab/redis-studio/releases/download/v0.1.0/dory.redis-studio-0.1.0-linux-x64.doryapp",
-      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/explorer.png"
     },
     {
       "id": "dory.redis-studio",
@@ -1482,7 +1484,8 @@
       "sha256": "616d94099837e8776c79fe05a908a5a0a71da8ce69bb22aeb713d90eae9b5482",
       "contentSha256": "fd1f914db0cdd70b08c3c5b22001a6b91b2563a52225db65297aad0b12b15acc",
       "url": "https://github.com/dorylab/redis-studio/releases/download/v0.1.0/dory.redis-studio-0.1.0-linux-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/explorer.png"
     },
     {
       "id": "dory.pglite-studio",
@@ -1512,7 +1515,8 @@
       "sha256": "ca8f26cee084448b3b687da1a4789caa28262a3f900c59a0beb09e1167fa8e5b",
       "contentSha256": "907cd64ad2d77e64fb42d0120774c9712d0a6687abf9203b8959d69daf92ac2d",
       "url": "https://github.com/dorylab/pglite-studio/releases/download/v0.1.0/dory.pglite-studio-0.1.0-darwin-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/pglite/explorer.png"
     },
     {
       "id": "dory.pglite-studio",
@@ -1542,7 +1546,8 @@
       "sha256": "02f338dd006e281f501b725fb293f107d552ec67ec716411b2256733a0f03a21",
       "contentSha256": "455a92e87e383de66c5d9193bbf89681e0918d91d542830a1e254cfea2cc4056",
       "url": "https://github.com/dorylab/pglite-studio/releases/download/v0.1.0/dory.pglite-studio-0.1.0-linux-x64.doryapp",
-      "changelog": "https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/pglite/explorer.png"
     },
     {
       "id": "dory.pglite-studio",
@@ -1572,7 +1577,8 @@
       "sha256": "12e9a473e09b2573eaf525e525747daacf535265fccab11d36e16f46cd94f983",
       "contentSha256": "34b8453827e672386fb66a82fb779fe2c17fdc6ebc95fd09aee5e2db198bc329",
       "url": "https://github.com/dorylab/pglite-studio/releases/download/v0.1.0/dory.pglite-studio-0.1.0-linux-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/pglite/explorer.png"
     },
     {
       "id": "dory.cockroachdb-studio",
@@ -1602,7 +1608,8 @@
       "sha256": "1ad9ed9169ed9e609bdb5ef6d8fb6d33601369877341457f7a9edb8d3028e1c3",
       "contentSha256": "8d021c0be6b5247d9e26f6d98d24e052b1f60bf493f2f1f207285c801dd9df9f",
       "url": "https://github.com/dorylab/cockroachdb-studio/releases/download/v0.1.0/dory.cockroachdb-studio-0.1.0-darwin-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/cockroachdb-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/cockroachdb-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/cockroachdb/explorer.png"
     },
     {
       "id": "dory.cockroachdb-studio",
@@ -1632,7 +1639,8 @@
       "sha256": "35abee97030420283be3f493f12e504710b23d9149f36bd35dfeef92405735b2",
       "contentSha256": "c2211db41d99a87f4c1bc2bda24eff010565168df58dfe3420766c4a7f1fd489",
       "url": "https://github.com/dorylab/cockroachdb-studio/releases/download/v0.1.0/dory.cockroachdb-studio-0.1.0-linux-x64.doryapp",
-      "changelog": "https://github.com/dorylab/cockroachdb-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/cockroachdb-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/cockroachdb/explorer.png"
     },
     {
       "id": "dory.cockroachdb-studio",
@@ -1662,7 +1670,8 @@
       "sha256": "709c88ce32389523d5f6693f31278b9859f82e8a6164a9cf3269796c78a4cc1d",
       "contentSha256": "7a297e0965b26ce00c6c1540e3d5a7f7f54f0ab91437bafaf764c956854ae321",
       "url": "https://github.com/dorylab/cockroachdb-studio/releases/download/v0.1.0/dory.cockroachdb-studio-0.1.0-linux-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/cockroachdb-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/cockroachdb-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/cockroachdb/explorer.png"
     },
     {
       "id": "dory.presto-studio",
@@ -1692,7 +1701,8 @@
       "sha256": "936496b7f69d110f13949dbc1f51f3ff05f17c0fda819b340c829bc947773750",
       "contentSha256": "5c823ed1b76030b261d2d2b6c20195d671a4e6b6d6fef46db55d834b46a887f9",
       "url": "https://github.com/dorylab/presto-studio/releases/download/v0.1.0/dory.presto-studio-0.1.0-darwin-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/presto-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/presto-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/presto/explorer.png"
     },
     {
       "id": "dory.presto-studio",
@@ -1722,7 +1732,8 @@
       "sha256": "7c77052e051bdca96183e53ecfcb221352de45384035979a518a962519308f94",
       "contentSha256": "7a710910c71e5a4485722e134aa084d58ee02fe050c9780efe25498c92b0fc7e",
       "url": "https://github.com/dorylab/presto-studio/releases/download/v0.1.0/dory.presto-studio-0.1.0-linux-x64.doryapp",
-      "changelog": "https://github.com/dorylab/presto-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/presto-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/presto/explorer.png"
     },
     {
       "id": "dory.presto-studio",
@@ -1752,7 +1763,8 @@
       "sha256": "b642532c63cb35725189c5cb5bf446e757e9614dea97a11c7b6f351c2af87759",
       "contentSha256": "7555dd3c065c97c89ff167808c96ea30da4dc05ef7209b5f65d5dbe1d2620a70",
       "url": "https://github.com/dorylab/presto-studio/releases/download/v0.1.0/dory.presto-studio-0.1.0-linux-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/presto-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/presto-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/presto/explorer.png"
     },
     {
       "id": "dory.turso-studio",
@@ -1782,7 +1794,8 @@
       "sha256": "770f1d2826084f0937692c5bc98391719d7447bac03cb05b2eb59e6105970843",
       "contentSha256": "bc0e451169b739c3bb59c722f2b32a1e257b30ce7c99fa2b3b5d778eade63276",
       "url": "https://github.com/dorylab/turso-studio/releases/download/v0.1.0/dory.turso-studio-0.1.0-darwin-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/turso-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/turso-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/turso/explorer.png"
     },
     {
       "id": "dory.turso-studio",
@@ -1812,7 +1825,8 @@
       "sha256": "c29e8365fd51e977acd21737adff089c22d358bf1489ddd8e1a2c4551289fefa",
       "contentSha256": "a7542d3a52f864bd9aafd5ebb98774823fa864becf1e1723cc27ae597d73f459",
       "url": "https://github.com/dorylab/turso-studio/releases/download/v0.1.0/dory.turso-studio-0.1.0-linux-x64.doryapp",
-      "changelog": "https://github.com/dorylab/turso-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/turso-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/turso/explorer.png"
     },
     {
       "id": "dory.turso-studio",
@@ -1842,7 +1856,8 @@
       "sha256": "40df473d1f99338a32f2f33595f67a7d1b2b6ef4112479c6bfd8bce022506390",
       "contentSha256": "51bda1a9477831d77e6ede8c9784f6c043324e2b7f147972f9523d7558122cdf",
       "url": "https://github.com/dorylab/turso-studio/releases/download/v0.1.0/dory.turso-studio-0.1.0-linux-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/turso-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/turso-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/turso/explorer.png"
     },
     {
       "id": "dory.web-data",
@@ -1907,7 +1922,8 @@
       "sha256": "4a05a877c9a640f6361e8ae3e6f4955ae5fb1f15265e69ea8c406d444730efc1",
       "contentSha256": "997cd838e48a72a6dc8009841759f97dca0f9a3a10eb9dd85164c62350bef688",
       "url": "https://github.com/dorylab/libsql-studio/releases/download/v0.1.0/dory.libsql-studio-0.1.0-darwin-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/libsql-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/libsql-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/libsql/explorer.png"
     },
     {
       "id": "dory.libsql-studio",
@@ -1937,7 +1953,8 @@
       "sha256": "cbda87ea374cefe847b2a8108a2f3874cbc4fc9e94c536288101ba35987b49f3",
       "contentSha256": "1bd03e7289e866c222e918cf8ead7f65b625caea8c54bde60ab33c7c9e12a7d2",
       "url": "https://github.com/dorylab/libsql-studio/releases/download/v0.1.0/dory.libsql-studio-0.1.0-linux-x64.doryapp",
-      "changelog": "https://github.com/dorylab/libsql-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/libsql-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/libsql/explorer.png"
     },
     {
       "id": "dory.libsql-studio",
@@ -1967,7 +1984,8 @@
       "sha256": "da86a9b45557e6358e39325e2bb7f7f0574223912634760c12f958470e98caf1",
       "contentSha256": "5fc2b9a75d3db61f19088122cce17f1cb9cdcb2885576d27f3d1c09790c816dd",
       "url": "https://github.com/dorylab/libsql-studio/releases/download/v0.1.0/dory.libsql-studio-0.1.0-linux-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/libsql-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/libsql-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/libsql/explorer.png"
     },
     {
       "id": "dory.trino-studio",
@@ -1997,7 +2015,8 @@
       "sha256": "620e98ea81fb1a1455c1a16b1ff41c210ae8baf586938280d6443786ed658706",
       "contentSha256": "f47fcdfd35508fa17a34c21d8a4fd15560a714610da31c1b1c8ceda5d8a12154",
       "url": "https://github.com/dorylab/trino-studio/releases/download/v0.1.0/dory.trino-studio-0.1.0-darwin-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/trino-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/trino-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/trino/explorer.png"
     },
     {
       "id": "dory.trino-studio",
@@ -2027,7 +2046,8 @@
       "sha256": "3d7b4bc36dfa097da9f1fc5da29f4b76b3de3269d4f2ea02a6a7de2018e3030f",
       "contentSha256": "c1ad5dbe2ace3fcb77761f72b14ff3e028b1ac4b067a3c012eb783380be7458f",
       "url": "https://github.com/dorylab/trino-studio/releases/download/v0.1.0/dory.trino-studio-0.1.0-linux-x64.doryapp",
-      "changelog": "https://github.com/dorylab/trino-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/trino-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/trino/explorer.png"
     },
     {
       "id": "dory.trino-studio",
@@ -2057,7 +2077,8 @@
       "sha256": "96eaa14f5c782342493926dac722d60ccd2e91940003cac7157160131d9c3d6e",
       "contentSha256": "396b00be9437187dbf9642fc826371e44507577a9484ec09b389e868471c5345",
       "url": "https://github.com/dorylab/trino-studio/releases/download/v0.1.0/dory.trino-studio-0.1.0-linux-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/trino-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/trino-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/trino/explorer.png"
     },
     {
       "id": "dory.oceanbase-studio",
@@ -2087,7 +2108,8 @@
       "sha256": "397099cc16ea1d325b416b9f44b53323fa8c628ef7d023409448eb6e8647cfcd",
       "contentSha256": "2b4ce968a13943fd4e464a34cf806d4b3481183e717595581f134868f91c84dd",
       "url": "https://github.com/dorylab/oceanbase-studio/releases/download/v0.1.0/dory.oceanbase-studio-0.1.0-darwin-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/oceanbase-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/oceanbase-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/oceanbase/explorer.png"
     },
     {
       "id": "dory.oceanbase-studio",
@@ -2117,7 +2139,8 @@
       "sha256": "dda271a15a7fac792e865168955b6aebb8fd4a6c654a73367ebec8b514ba37d9",
       "contentSha256": "02309ea6621c9f51af79de757ecb1458c4e4640b7ee74cfb93dbf873ba44f64e",
       "url": "https://github.com/dorylab/oceanbase-studio/releases/download/v0.1.0/dory.oceanbase-studio-0.1.0-linux-x64.doryapp",
-      "changelog": "https://github.com/dorylab/oceanbase-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/oceanbase-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/oceanbase/explorer.png"
     },
     {
       "id": "dory.oceanbase-studio",
@@ -2147,7 +2170,8 @@
       "sha256": "24fce81226ff739ac0bba3c04b5e19ec26310a7daf03252288abc9102c32a247",
       "contentSha256": "0fd39068b671da396792e5c63fb4a72bb7b8951e6ac3601aad0dd0dbe1d8f3e5",
       "url": "https://github.com/dorylab/oceanbase-studio/releases/download/v0.1.0/dory.oceanbase-studio-0.1.0-linux-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/oceanbase-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/oceanbase-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/oceanbase/explorer.png"
     },
     {
       "id": "dory.tidb-studio",
@@ -2177,7 +2201,8 @@
       "sha256": "143bf26ec558a3ad9f5ce003c4f1dcfb66f755527c73277aabc73b4b81592f25",
       "contentSha256": "5fb353614bffe8dc5074897f851748a1e2723dd9016d379e0b15120130f938bb",
       "url": "https://github.com/dorylab/tidb-studio/releases/download/v0.1.0/dory.tidb-studio-0.1.0-darwin-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/tidb-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/tidb-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/tidb/explorer.png"
     },
     {
       "id": "dory.tidb-studio",
@@ -2207,7 +2232,8 @@
       "sha256": "85a01b45428f6768cc9cfaefb8a2231f7020331f03b62f75f13fd01e90bdd159",
       "contentSha256": "de1650eadbcd815b15b03a876348363d0a219fa61aacdac21b66bced93c2f7cc",
       "url": "https://github.com/dorylab/tidb-studio/releases/download/v0.1.0/dory.tidb-studio-0.1.0-linux-x64.doryapp",
-      "changelog": "https://github.com/dorylab/tidb-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/tidb-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/tidb/explorer.png"
     },
     {
       "id": "dory.tidb-studio",
@@ -2237,7 +2263,8 @@
       "sha256": "2e6292200158ee29e6c3550e2e9c13af27ca2a5be18601cf11198127aa29a7b1",
       "contentSha256": "2d63c722a72d8175f78ef018d023c2aad33a305a178f2bc604ffd7ef348747f1",
       "url": "https://github.com/dorylab/tidb-studio/releases/download/v0.1.0/dory.tidb-studio-0.1.0-linux-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/tidb-studio/releases/tag/v0.1.0"
+      "changelog": "https://github.com/dorylab/tidb-studio/releases/tag/v0.1.0",
+      "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/tidb/explorer.png"
     }
   ]
 }

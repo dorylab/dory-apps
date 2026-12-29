@@ -12,6 +12,11 @@ import traceback
 from review import approve, canonical, check, digest, load_registry, persist_approval, release_targets, root, version
 
 
+def encode_icon(icon):
+    check(icon is None or (icon.startswith(b'\x89PNG\r\n\x1a\n') and len(icon) <= 32768), 'Invalid icon')
+    return base64.b64encode(icon).decode() if icon else None
+
+
 def inspect_archive(path, entry, expected):
     hashes = {}
     files = {}
@@ -41,9 +46,7 @@ def inspect_archive(path, entry, expected):
     check(json.loads(files['assets/dory-target.json']) == {k: entry[k] for k in ('platform', 'arch')}, 'Wrong target')
     check('driver/index.cjs' in hashes and 'frontend/out/index.html' in hashes, 'Incomplete package')
     content = ''.join(json.dumps([n, hashes[n]], separators=(',', ':')) + '\n' for n in sorted(hashes))
-    icon = files.get('assets/icon.png')
-    check(icon is None or (icon.startswith(b'\x89PNG\r\n\x1a\n') and len(icon) <= 32768), 'Invalid icon')
-    return digest(content.encode()), base64.b64encode(icon).decode() if icon else None
+    return digest(content.encode()), encode_icon(files.get('assets/icon.png'))
 
 
 def entry_for(source, manifest, platform, arch):
@@ -98,6 +101,30 @@ def load_release(source, release, reviewed):
     return packages
 
 
+def retain_catalog_media(packages, entries, media):
+    # Only carry forward repository artwork for the same app, driver and target.
+    # Never inherit another release's package icon or publisher-hosted screenshots.
+    previous = {(e['id'], e['driverId'], e['platform'], e['arch']): e['sha256'] for e in entries}
+    images = {(m['id'], m['sha256']): m for m in media['apps']}
+    for entry, artwork in packages:
+        driver = entry['driverId']
+        sha = previous.get((entry['id'], driver, entry['platform'], entry['arch']))
+        old = images.get((entry['id'], sha))
+        if not old or not re.fullmatch(r'[a-zA-Z][a-zA-Z0-9_-]{0,79}', driver):
+            continue
+        icon = root.resolve() / 'media' / driver / 'icon.png'
+        if 'icon' not in artwork and icon.is_file():
+            check(icon.resolve() == icon and icon.stat().st_size <= 32768, 'Invalid catalog icon')
+            artwork['icon'] = encode_icon(icon.read_bytes())
+        screens = old['screenshots']
+        pattern = (r'https://raw\.githubusercontent\.com/dorylab/dory-apps/catalog-[1-9][0-9]*/catalog/media/'
+                   + re.escape(driver) + r'/[a-zA-Z0-9][a-zA-Z0-9._-]*\.png')
+        if (not artwork['screenshots'] and 0 < len(screens) == len(set(screens)) <= 12
+                and all(re.fullmatch(pattern, url) for url in screens)):
+            artwork['screenshots'] = screens
+            entry['screenshot'] = screens[0]
+
+
 def sync(catalog, media, sources, approved=None):
     notes = []
     pending = {approved[0]['id']: approved[0]} if approved else sources
@@ -120,6 +147,7 @@ def sync(catalog, media, sources, approved=None):
                   for e in catalog['apps']), 'Driver ID already in use')
         check(len(catalog['apps']) - len(entries) + len(release_targets(app)) <= 1000, 'Catalog capacity exceeded')
         packages = load_release(source, release, manifest)
+        retain_catalog_media(packages, entries, media)
         # Replace one complete platform set only after every required build has passed.
         for doc, rows in zip((catalog, media), zip(*packages)):
             doc['apps'] = [row for row in doc['apps'] if row['id'] != app] + list(rows)

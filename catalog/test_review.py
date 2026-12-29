@@ -1,3 +1,4 @@
+import base64
 import copy
 import io
 import json
@@ -71,7 +72,7 @@ class RegistrationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid driver capabilities'):
             review.request(self.app)
 
-    def release(self, tag='v1.0.0'):
+    def release(self, tag='v1.0.0', icon=None):
         self.archives = {}
         assets = []
         for platform, arch in review.release_targets(self.app):
@@ -81,7 +82,8 @@ class RegistrationTest(unittest.TestCase):
                 for key, data in {
                     'dory.manifest.json': json.dumps({**self.manifest, 'version': tag[1:]}).encode(),
                     'assets/dory-target.json': json.dumps(dict(platform=platform, arch=arch)).encode(),
-                    'driver/index.cjs': b'driver', 'frontend/out/index.html': b'<!doctype html>'
+                    'driver/index.cjs': b'driver', 'frontend/out/index.html': b'<!doctype html>',
+                    **({'assets/icon.png': icon} if icon is not None else {}),
                 }.items():
                     item = tarfile.TarInfo(key)
                     item.size = len(data)
@@ -175,6 +177,68 @@ class RegistrationTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, reason):
                 sync.sync(catalog, media, review.load_registry())
             self.assertEqual((catalog, media), expected)
+
+    @patch('subprocess.run')
+    @patch('subprocess.check_output')
+    def test_catalog_artwork_survives_upgrades_until_replaced_by_release_media(self, api, gh):
+        gh.side_effect = self.github
+        source, manifest = review.approve({}, self.token)
+        catalog, media = {'apps': []}, {'apps': []}
+        api.side_effect = [json.dumps(self.release()), b'build and attest']
+        sync.sync(catalog, media, {}, (source, manifest))
+        review.persist_approval({}, source, manifest)
+        folder = self.root / 'media' / 'orders'
+        folder.mkdir(parents=True)
+        icon = b'\x89PNG\r\n\x1a\ncatalog'
+        (folder / 'icon.png').write_bytes(icon)
+        base = 'https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/orders/'
+        gallery = [base + 'explorer.png', base + 'sql.png']
+        for row in media['apps']:
+            row.update(screenshots=gallery, icon=base64.b64encode(icon).decode())
+
+        api.side_effect = [json.dumps(self.release('v1.1.0')), b'build and attest']
+        sync.sync(catalog, media, review.load_registry())
+        self.assertEqual(len(media['apps']), 3)
+        for entry, artwork in zip(catalog['apps'], media['apps']):
+            self.assertEqual(artwork['sha256'], entry['sha256'])
+            self.assertEqual(base64.b64decode(artwork['icon']), icon)
+            self.assertEqual(artwork['screenshots'], gallery)
+            self.assertEqual(entry['screenshot'], gallery[0])
+
+        release = self.release('v1.2.0', icon + b'-package')
+        release['assets'].append(dict(name='new.png', size=1024))
+        api.side_effect = [json.dumps(release), b'build and attest']
+        sources = review.load_registry()
+        sources[self.app]['screenshots'] = ['new.png']
+        sync.sync(catalog, media, sources)
+        url = 'https://github.com/example/orders/releases/download/v1.2.0/new.png'
+        for entry, artwork in zip(catalog['apps'], media['apps']):
+            self.assertEqual(base64.b64decode(artwork['icon']), icon + b'-package')
+            self.assertEqual(artwork['screenshots'], [url])
+            self.assertEqual(entry['screenshot'], url)
+
+    def test_catalog_artwork_rejects_unrelated_or_untrusted_media(self):
+        entry = sync.entry_for(self.source, self.manifest, 'darwin', 'arm64')
+        old = dict(entry, sha256='a' * 64)
+        base = 'https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/orders/'
+        image = dict(id=self.app, sha256=old['sha256'], icon='ignored', screenshots=[base + 'explorer.png'])
+        for change, overrides in [
+            ({'driverId': 'other'}, {}), ({'arch': 'x64'}, {}), ({'id': 'other.app'}, {}),
+            ({}, {'sha256': 'b' * 64}), ({}, {'screenshots': [base + '../other/private.png']}),
+            ({}, {'screenshots': [base.replace('/orders/', '/other/') + 'sql.png']}),
+            ({}, {'screenshots': [base.replace('catalog-30', 'main') + 'sql.png']}),
+            ({}, {'screenshots': [base + 'sql.png', 'https://example.org/external.png']}),
+        ]:
+            artwork = dict(screenshots=[])
+            sync.retain_catalog_media([(entry, artwork)], [dict(old, **change)], {'apps': [dict(image, **overrides)]})
+            self.assertEqual(artwork, dict(screenshots=[]))
+            self.assertNotIn('screenshot', entry)
+
+        folder = self.root / 'media' / 'orders'
+        folder.mkdir(parents=True)
+        (folder / 'icon.png').symlink_to(self.root / 'registry.json')
+        with self.assertRaisesRegex(ValueError, 'Invalid catalog icon'):
+            sync.retain_catalog_media([(entry, artwork)], [old], {'apps': [image]})
 
     @patch('subprocess.run')
     @patch('subprocess.check_output')
