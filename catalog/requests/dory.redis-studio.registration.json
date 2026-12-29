@@ -1,0 +1,9 @@
+{
+    "id": "dory.redis-studio",
+    "publisher": "dorylab",
+    "repository": "dorylab/redis-studio",
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0",
+    "description": "Read-only Redis data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "screenshots": []
+}
