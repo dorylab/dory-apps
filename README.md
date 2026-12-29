@@ -10,9 +10,14 @@ Install apps through **App Center** in Dory 0.40.0 or later. Desktop supports Ap
 | LanceDB Studio | [Latest release](https://github.com/dorylab/lancedb-studio/releases/latest) | Compare vector retrieval, visualize embeddings and run read-only SQL over pinned snapshots. Includes a native driver. |
 | Elasticsearch Studio | [Latest release](https://github.com/dorylab/elasticsearch-studio/releases/latest) | Explore logs, compare search rankings and inspect cluster health. |
 | MongoDB Studio | [Latest release](https://github.com/dorylab/mongodb-studio/releases/latest) | Browse documents, preview pipelines and review query plans. |
-| Databend Studio | [0.3.4](https://github.com/dorylab/databend-driver/releases/tag/v0.3.4) | Import Stage files, compare snapshot rows and restore historical data over Dory-managed SSH and TLS connections. |
+| Databend Studio | [0.4.0](https://github.com/dorylab/databend-driver/releases/tag/v0.4.0) | Import Stage files, compare snapshot rows and restore historical data over Dory-managed SSH and TLS connections. |
+| Web Data | [0.5.1](https://github.com/dorylab/web-data/releases/tag/v0.5.1) | Collect web data and analyze saved snapshots on Apple silicon Macs. |
 
-Databend Studio 0.3.4 requires Dory 0.42.2 or later. See the [Studio guide](https://github.com/dorylab/databend-driver/blob/v0.3.4/studio/README.md) for access requirements and row comparison limits.
+Use [Dory 0.45.1 or later](https://github.com/dorylab/dory/releases/tag/v0.45.1) with these data sources. Work can reuse a query result in Chart and Report. Snapshots stay fixed until you refresh an eligible read. Knowledge can flag field changes and prepare a Markdown preview. You choose when to save it.
+
+For Web Data, create a new connection and select the existing snapshot folder if you previously used the local OpenCLI build. Refresh reads saved data. Run collection in the workspace to retrieve new data from a website.
+
+Databend Studio supports Apple silicon Macs and self-hosted Linux x64 and arm64. See the [Studio guide](https://github.com/dorylab/databend-driver/blob/v0.4.0/studio/README.md) for access requirements and row comparison limits.
 
 Starting with LanceDB Studio 1.3.0, Elasticsearch Studio 0.4.0 and MongoDB Studio 0.4.0, these apps use standard record operations and require a host with the v6 App Center catalog. Hosts on v5 retain LanceDB Studio 1.2.0, Elasticsearch Studio 0.3.0 and MongoDB Studio 0.3.1. Work can read approved connections and request single-record inserts, updates and deletes. Review changes in **Ask before writing** mode. LanceDB writes require a local table and the current table version. Object storage and snapshot SQL stay read-only.
 
@@ -32,6 +37,8 @@ cd my-db
 npm test
 npm run check
 ```
+
+You can also run `npx @getdory/create-app@1.2.0 my-db --template remote-driver --yes` with npm instead of downloading the ZIP.
 
 Choose `directory-driver` for a local directory. Both templates use Dory Explorer on hosts 0.44.0 or later. Edit the database operations in `driver/src/index.ts`.
 
