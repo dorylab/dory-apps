@@ -48,7 +48,7 @@
   "dory.mongodb-studio": {
     "description": "Browse MongoDB documents, build aggregation pipelines and inspect schemas. Work can read collections and request single-document changes.",
     "id": "dory.mongodb-studio",
-    "manifestSha256": "991f68f52022c05fc1908be1a80d44cb719a1f600d7497743ca64a76cce088da",
+    "manifestSha256": "9d9cd25ba0b17ba0c2ca2a31220bb58462e52d428856c03bf27988bc5ae72d63",
     "publisher": "dory",
     "repository": "dorylab/mongodb-studio",
     "screenshots": [

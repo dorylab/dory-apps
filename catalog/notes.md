@@ -1,1 +1,1 @@
-[dory.lancedb-studio 1.5.0](https://github.com/dorylab/lancedb-studio/releases/tag/v1.5.0)
+[dory.mongodb-studio 0.6.0](https://github.com/dorylab/mongodb-studio/releases/tag/v0.6.0)
