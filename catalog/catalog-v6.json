@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 28,
+  "revision": 29,
   "apps": [
     {
       "id": "dory.discover",
@@ -2148,6 +2148,96 @@
       "contentSha256": "0fd39068b671da396792e5c63fb4a72bb7b8951e6ac3601aad0dd0dbe1d8f3e5",
       "url": "https://github.com/dorylab/oceanbase-studio/releases/download/v0.1.0/dory.oceanbase-studio-0.1.0-linux-arm64.doryapp",
       "changelog": "https://github.com/dorylab/oceanbase-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.tidb-studio",
+      "type": "datasource",
+      "name": "TiDB Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "description": "Read-only TiDB data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "tidb",
+      "driverName": "TiDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 644280,
+      "sha256": "143bf26ec558a3ad9f5ce003c4f1dcfb66f755527c73277aabc73b4b81592f25",
+      "contentSha256": "5fb353614bffe8dc5074897f851748a1e2723dd9016d379e0b15120130f938bb",
+      "url": "https://github.com/dorylab/tidb-studio/releases/download/v0.1.0/dory.tidb-studio-0.1.0-darwin-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/tidb-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.tidb-studio",
+      "type": "datasource",
+      "name": "TiDB Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "x64",
+      "description": "Read-only TiDB data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "tidb",
+      "driverName": "TiDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 644282,
+      "sha256": "85a01b45428f6768cc9cfaefb8a2231f7020331f03b62f75f13fd01e90bdd159",
+      "contentSha256": "de1650eadbcd815b15b03a876348363d0a219fa61aacdac21b66bced93c2f7cc",
+      "url": "https://github.com/dorylab/tidb-studio/releases/download/v0.1.0/dory.tidb-studio-0.1.0-linux-x64.doryapp",
+      "changelog": "https://github.com/dorylab/tidb-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.tidb-studio",
+      "type": "datasource",
+      "name": "TiDB Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "description": "Read-only TiDB data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "tidb",
+      "driverName": "TiDB",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 644281,
+      "sha256": "2e6292200158ee29e6c3550e2e9c13af27ca2a5be18601cf11198127aa29a7b1",
+      "contentSha256": "2d63c722a72d8175f78ef018d023c2aad33a305a178f2bc604ffd7ef348747f1",
+      "url": "https://github.com/dorylab/tidb-studio/releases/download/v0.1.0/dory.tidb-studio-0.1.0-linux-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/tidb-studio/releases/tag/v0.1.0"
     }
   ]
 }

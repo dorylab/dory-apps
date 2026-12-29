@@ -118,6 +118,16 @@
     "workflow": ".github/workflows/ci.yml",
     "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
   },
+  "dory.tidb-studio": {
+    "description": "Read-only TiDB data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "id": "dory.tidb-studio",
+    "manifestSha256": "a2584e65554102f96352c25e90d8887b035822031d88a94a8935d7f5e0d98894",
+    "publisher": "dorylab",
+    "repository": "dorylab/tidb-studio",
+    "screenshots": [],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
+  },
   "dory.trino-studio": {
     "description": "Read-only Trino data source for Dory Explorer, Work, charts, reports and Knowledge.",
     "id": "dory.trino-studio",
