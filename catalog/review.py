@@ -7,6 +7,7 @@ import sys
 
 root = Path(__file__).resolve().parent
 targets = (('darwin', 'arm64'), ('linux', 'x64'), ('linux', 'arm64'))
+web_data_id = 'dory.web-data'
 app_id = re.compile(r'(?!local\.)[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+')
 workflow = '.github/workflows/ci.yml'
 # The v6 catalog is parsed as a whole. Reject unsupported features before merging any entry.
@@ -18,6 +19,11 @@ sha256 = re.compile(r'[a-f0-9]{64}')
 def check(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def release_targets(app):
+    # The platform set is controlled by this repository, never by the registration request.
+    return (('darwin', 'arm64'),) if app == web_data_id else targets
 
 
 def digest(data):
@@ -39,6 +45,9 @@ def validate(app, source, manifest):
     check(app_id.fullmatch(app) and len(app) <= 128 and source['id'] == manifest['id'] == app, 'Invalid app identity')
     check(source['publisher'] == manifest['publisher'] != 'local', 'Publisher changed')
     driver = manifest['driver']
+    if app == web_data_id:
+        check((source['repository'], source['publisher'], driver['id']) ==
+              ('dorylab/web-data', 'dorylab', 'web-data'), 'Unexpected Web Data identity')
     methods, features = driver['methods'], driver['capabilities']
     check(isinstance(methods, list) and len(methods) == len(set(methods)) <= 64, 'Invalid driver methods')
     check(isinstance(features, list) and len(features) == len(set(features)) and set(features) <= capabilities,
@@ -68,6 +77,7 @@ def load_registry():
     sources = json.loads((root / 'registry.json').read_bytes())
     for app, source in sources.items():
         if source.get('manual') is True:
+            check(app != web_data_id, 'Web Data requires attested packages')
             continue
         manifest = json.loads((root / (app + '.manifest.json')).read_bytes())
         pin = source.pop('manifestSha256')

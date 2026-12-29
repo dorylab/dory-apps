@@ -35,7 +35,7 @@ class RegistrationTest(unittest.TestCase):
 
     def submit(self):
         for kind, data in (('registration', self.source), ('manifest', self.manifest)):
-            (self.root / 'requests' / ('example.orders.' + kind + '.json')).write_text(json.dumps(data))
+            (self.root / 'requests' / (self.source['id'] + '.' + kind + '.json')).write_text(json.dumps(data))
 
     def test_submission_is_inert_until_review_of_exact_request(self):
         self.assertEqual(review.load_registry(), {})
@@ -74,7 +74,7 @@ class RegistrationTest(unittest.TestCase):
     def release(self, tag='v1.0.0'):
         self.archives = {}
         assets = []
-        for platform, arch in review.targets:
+        for platform, arch in review.release_targets(self.app):
             name = f'{self.app}-{tag[1:]}-{platform}-{arch}.doryapp'
             path = self.root / name
             with tarfile.open(path, 'w:gz') as tar:
@@ -97,10 +97,58 @@ class RegistrationTest(unittest.TestCase):
             (Path(args[-1]) / name).write_bytes(self.archives[name])
             return
         self.assertEqual(args[1:3], ['attestation', 'verify'])
-        self.assertIn('example/orders/.github/workflows/ci.yml', args)
+        self.assertIn(self.source['repository'] + '/.github/workflows/ci.yml', args)
         self.assertIn('refs/heads/main', args)
         self.assertIn('a' * 40, args)
         self.assertIn('--deny-self-hosted-runners', args)
+
+    def web_data(self):
+        self.app = 'dory.web-data'
+        self.source.update(id=self.app, repository='dorylab/web-data', publisher='dorylab')
+        self.manifest.update(id=self.app, publisher='dorylab')
+        self.manifest['driver']['id'] = 'web-data'
+        self.submit()
+        self.token = self.app + '@' + review.digest(review.canonical(review.request(self.app)[0]))
+
+    def test_web_data_exception_is_bound_to_the_reviewed_identity(self):
+        self.web_data()
+        for fields, key in [(self.source, 'repository'), (self.source, 'publisher'),
+                            (self.manifest['driver'], 'id')]:
+            original = fields[key]
+            fields[key] = 'other'
+            self.submit()
+            with self.assertRaises(ValueError):
+                review.request(self.app)
+            fields[key] = original
+        (self.root / 'registry.json').write_text(json.dumps({self.app: {'manual': True}}))
+        with self.assertRaisesRegex(ValueError, 'attested packages'):
+            review.load_registry()
+        self.source['targets'] = ['darwin/arm64']
+        self.submit()
+        with self.assertRaisesRegex(ValueError, 'registration fields'):
+            review.request(self.app)
+
+    @patch('subprocess.run')
+    @patch('subprocess.check_output')
+    def test_web_data_requires_one_attested_apple_silicon_archive(self, api, gh):
+        self.web_data()
+        gh.side_effect = self.github
+        source, manifest = review.approve({}, self.token)
+        catalog, media = {'apps': []}, {'apps': []}
+        release = self.release()
+        api.side_effect = [json.dumps(release), b'build and attest']
+        self.assertTrue(sync.sync(catalog, media, {}, (source, manifest)))
+        self.assertEqual([(a['platform'], a['arch']) for a in catalog['apps']], [('darwin', 'arm64')])
+        self.assertEqual(len(media['apps']), 1)
+        self.assertEqual(gh.call_count, 2)
+        review.persist_approval({}, source, manifest)
+        previous = copy.deepcopy((catalog, media))
+        release = self.release('v1.1.0')
+        release['assets'][0]['name'] = 'dory.web-data-1.1.0-linux-arm64.doryapp'
+        api.side_effect = [json.dumps(release), b'build and attest']
+        with self.assertRaises(KeyError):
+            sync.sync(catalog, media, review.load_registry())
+        self.assertEqual((catalog, media), previous)
 
     @patch('subprocess.run')
     @patch('subprocess.check_output')

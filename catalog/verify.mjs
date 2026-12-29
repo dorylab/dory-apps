@@ -19,6 +19,13 @@ for (const app of catalog.apps) {
     assert(Object.hasOwn(registry, app.id));
     const source = registry[app.id];
     assert.equal(app.publisher, source.publisher);
+    if (app.id === 'dory.web-data') {
+        assert(!source.manual);
+        assert.equal(source.repository, 'dorylab/web-data');
+        assert.equal(app.publisher, 'dorylab');
+        assert.equal(app.driverId, 'web-data');
+        assert.equal(target, 'dory.web-data/darwin/arm64');
+    }
     const base = 'https://github.com/' + source.repository + '/releases/download/';
     assert(app.url.startsWith(base));
     if (!source.manual) {
@@ -58,5 +65,9 @@ for (const app of catalog.apps) {
     console.log('Verified', target, app.version);
 }
 for (const id of Object.keys(registry)) {
-    for (const platform of ['darwin/arm64', 'linux/x64', 'linux/arm64']) assert(targets.has(id + '/' + platform));
+    assert(targets.has(id + '/darwin/arm64'));
+    if (id !== 'dory.web-data') {
+        assert(targets.has(id + '/linux/x64'));
+        assert(targets.has(id + '/linux/arm64'));
+    }
 }

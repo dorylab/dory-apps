@@ -71,7 +71,9 @@ gh workflow run catalog.yml --ref main -f review='example.orders@<fingerprint>'
 
 The token binds both files and is public. Authorization comes from the official repository's workflow dispatch and main-branch write permissions. Treat changes to the workflow, scripts, [approved registry](catalog/registry.json), pinned manifests and catalog as privileged release changes. Never merge such changes as part of a registration request. Protect those permissions and never run submitted code with release credentials.
 
-The sync job checks all three packages against GitHub-hosted provenance for the specified commit on `main`, the reviewed workflow hash, manifest, publisher, backend contract and target platform. It records the approval and updates the v6 catalog only after verification. A failed verification leaves the published version available. A separate job signs the catalog and media through the main-only `catalog-signing` environment, compares uploaded digests, and publishes a draft. The sync job and plugin repositories never receive the catalog signing key.
+The catalog requires Apple silicon, Linux x64 and Linux arm64 archives for each app. Web Data (`dory.web-data`, driver `web-data`) from `dorylab/web-data` supports Apple silicon only. Its single archive must pass the same provenance and metadata checks. Registration requests cannot select platforms.
+
+The sync job checks each required package against GitHub-hosted provenance for the specified commit on `main`, the reviewed workflow hash, manifest, publisher, backend contract and target platform. It records the approval and updates the v6 catalog only after verification. A failed verification leaves the published version available. A separate job signs the catalog and media through the main-only `catalog-signing` environment, compares uploaded digests, and publishes a draft. The sync job and plugin repositories never receive the catalog signing key.
 
 ### Maintain the catalog
 

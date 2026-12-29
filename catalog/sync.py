@@ -9,7 +9,7 @@ import tarfile
 import tempfile
 import traceback
 
-from review import approve, canonical, check, digest, load_registry, persist_approval, root, targets, version
+from review import approve, canonical, check, digest, load_registry, persist_approval, release_targets, root, version
 
 
 def inspect_archive(path, entry, expected):
@@ -74,7 +74,7 @@ def load_release(source, release, reviewed):
     screens = [base + name for name in source['screenshots']]
     check(all(0 < assets[name]['size'] <= 8 * 1024**2 for name in source['screenshots']), 'Invalid screenshot')
     packages = []
-    for platform, arch in targets:
+    for platform, arch in release_targets(app):
         entry = entry_for(source, manifest, platform, arch)
         filename = f"{app}-{manifest['version']}-{platform}-{arch}.doryapp"
         check(0 < assets[filename]['size'] <= 256 * 1024**2, 'Invalid package size')
@@ -118,9 +118,9 @@ def sync(catalog, media, sources, approved=None):
             check(tag == 'v' + manifest['version'], 'Release changed since review')
         check(all(e['id'] == app or e.get('driverId', '').lower() != manifest['driver']['id'].lower()
                   for e in catalog['apps']), 'Driver ID already in use')
-        check(len(catalog['apps']) - len(entries) + len(targets) <= 1000, 'Catalog capacity exceeded')
+        check(len(catalog['apps']) - len(entries) + len(release_targets(app)) <= 1000, 'Catalog capacity exceeded')
         packages = load_release(source, release, manifest)
-        # Replace one complete platform set only after all three builds have passed.
+        # Replace one complete platform set only after every required build has passed.
         for doc, rows in zip((catalog, media), zip(*packages)):
             doc['apps'] = [row for row in doc['apps'] if row['id'] != app] + list(rows)
         notes.append(f"[{app} {tag[1:]}](https://github.com/{repo}/releases/tag/{tag})")
