@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 25,
+  "revision": 26,
   "apps": [
     {
       "id": "dory.discover",
@@ -1878,6 +1878,96 @@
       "contentSha256": "054298990ea2ed0135210f5387a703386fb1b0898f654d342c4324bbef9149a2",
       "url": "https://github.com/dorylab/web-data/releases/download/v0.6.0/dory.web-data-0.6.0-darwin-arm64.doryapp",
       "changelog": "https://github.com/dorylab/web-data/releases/tag/v0.6.0"
+    },
+    {
+      "id": "dory.libsql-studio",
+      "type": "datasource",
+      "name": "libSQL Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "description": "Read-only libSQL data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "libsql",
+      "driverName": "libSQL",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135374,
+      "sha256": "4a05a877c9a640f6361e8ae3e6f4955ae5fb1f15265e69ea8c406d444730efc1",
+      "contentSha256": "997cd838e48a72a6dc8009841759f97dca0f9a3a10eb9dd85164c62350bef688",
+      "url": "https://github.com/dorylab/libsql-studio/releases/download/v0.1.0/dory.libsql-studio-0.1.0-darwin-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/libsql-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.libsql-studio",
+      "type": "datasource",
+      "name": "libSQL Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "x64",
+      "description": "Read-only libSQL data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "libsql",
+      "driverName": "libSQL",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135371,
+      "sha256": "cbda87ea374cefe847b2a8108a2f3874cbc4fc9e94c536288101ba35987b49f3",
+      "contentSha256": "1bd03e7289e866c222e918cf8ead7f65b625caea8c54bde60ab33c7c9e12a7d2",
+      "url": "https://github.com/dorylab/libsql-studio/releases/download/v0.1.0/dory.libsql-studio-0.1.0-linux-x64.doryapp",
+      "changelog": "https://github.com/dorylab/libsql-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.libsql-studio",
+      "type": "datasource",
+      "name": "libSQL Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "description": "Read-only libSQL data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "libsql",
+      "driverName": "libSQL",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135371,
+      "sha256": "da86a9b45557e6358e39325e2bb7f7f0574223912634760c12f958470e98caf1",
+      "contentSha256": "5fc2b9a75d3db61f19088122cce17f1cb9cdcb2885576d27f3d1c09790c816dd",
+      "url": "https://github.com/dorylab/libsql-studio/releases/download/v0.1.0/dory.libsql-studio-0.1.0-linux-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/libsql-studio/releases/tag/v0.1.0"
     }
   ]
 }

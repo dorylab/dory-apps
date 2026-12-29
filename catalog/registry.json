@@ -55,6 +55,16 @@
     "workflow": ".github/workflows/ci.yml",
     "workflowSha256": "bc6e2552614cb5a0efc3bafb9ad153dd16d1ed5b6de5a0361bcffbb3e0fefb6d"
   },
+  "dory.libsql-studio": {
+    "description": "Read-only libSQL data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "id": "dory.libsql-studio",
+    "manifestSha256": "3e352ba528c22825bad74172dffa472f8de4cd1f42eba26f7a4bca147be0421e",
+    "publisher": "dorylab",
+    "repository": "dorylab/libsql-studio",
+    "screenshots": [],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
+  },
   "dory.mongodb-studio": {
     "description": "Browse MongoDB documents, build aggregation pipelines and inspect schemas. Work can read collections and request single-document changes.",
     "id": "dory.mongodb-studio",

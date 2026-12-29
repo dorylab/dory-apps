@@ -1,0 +1,80 @@
+{
+    "id": "dory.libsql-studio",
+    "name": "libSQL Studio",
+    "publisher": "dorylab",
+    "version": "0.1.0",
+    "minHostVersion": "0.46.0",
+    "schemaVersion": 2,
+    "apiVersion": 2,
+    "ui": {
+        "root": "frontend/out",
+        "entry": "/"
+    },
+    "type": "datasource",
+    "driver": {
+        "capabilities": [
+            "catalog.list",
+            "schema.read",
+            "data.scan",
+            "catalog.databases",
+            "sql.execute"
+        ],
+        "methods": [
+            "describeMetadata",
+            "sqlRead_aggregate"
+        ],
+        "reads": [
+            {
+                "method": "describeMetadata",
+                "description": "Describe table fields and their origin. Arguments: {table, database?}."
+            },
+            {
+                "method": "sqlRead_aggregate",
+                "description": "Read a source aggregate. Arguments: {table, database?, groupBy?: column, operation: COUNT|SUM|AVG|MIN|MAX, column?: column (required unless COUNT)}. Use exact table and column names from Explorer."
+            }
+        ],
+        "id": "libsql",
+        "name": "libSQL",
+        "entry": "driver/index.cjs",
+        "fields": [
+            {
+                "key": "endpoint",
+                "kind": "text",
+                "label": "Server URL",
+                "labelI18n": {
+                    "zh": "服务地址",
+                    "ja": "サーバー URL",
+                    "es": "URL del servidor"
+                },
+                "required": true
+            },
+            {
+                "key": "token",
+                "kind": "password",
+                "label": "API token",
+                "labelI18n": {
+                    "zh": "访问令牌",
+                    "ja": "API トークン",
+                    "es": "Token de API"
+                },
+                "required": false
+            }
+        ],
+        "httpEndpoint": "endpoint",
+        "analyticDialect": "sqlite"
+    },
+    "workspace": {
+        "mode": "composed",
+        "defaultView": "explorer",
+        "views": [
+            {
+                "id": "explorer",
+                "builtin": "dory.explorer"
+            },
+            {
+                "id": "sql",
+                "builtin": "dory.sql-console"
+            }
+        ]
+    }
+}
