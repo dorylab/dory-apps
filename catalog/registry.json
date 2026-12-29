@@ -78,6 +78,16 @@
     "workflow": ".github/workflows/ci.yml",
     "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
   },
+  "dory.presto-studio": {
+    "description": "Read-only Presto data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "id": "dory.presto-studio",
+    "manifestSha256": "a63e4ac5b1d8bba9e59a7122cbc7fed15330da17ea70e7ffed2652827b15b577",
+    "publisher": "dorylab",
+    "repository": "dorylab/presto-studio",
+    "screenshots": [],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
+  },
   "dory.redis-studio": {
     "description": "Read-only Redis data source for Dory Explorer, Work, charts, reports and Knowledge.",
     "id": "dory.redis-studio",

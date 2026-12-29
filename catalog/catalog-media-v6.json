@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 22,
+  "revision": 23,
   "apps": [
     {
       "id": "dory.discover",
@@ -208,6 +208,21 @@
     {
       "id": "dory.cockroachdb-studio",
       "sha256": "709c88ce32389523d5f6693f31278b9859f82e8a6164a9cf3269796c78a4cc1d",
+      "screenshots": []
+    },
+    {
+      "id": "dory.presto-studio",
+      "sha256": "936496b7f69d110f13949dbc1f51f3ff05f17c0fda819b340c829bc947773750",
+      "screenshots": []
+    },
+    {
+      "id": "dory.presto-studio",
+      "sha256": "7c77052e051bdca96183e53ecfcb221352de45384035979a518a962519308f94",
+      "screenshots": []
+    },
+    {
+      "id": "dory.presto-studio",
+      "sha256": "b642532c63cb35725189c5cb5bf446e757e9614dea97a11c7b6f351c2af87759",
       "screenshots": []
     }
   ]

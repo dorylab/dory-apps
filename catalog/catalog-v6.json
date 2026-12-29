@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 22,
+  "revision": 23,
   "apps": [
     {
       "id": "dory.discover",
@@ -1698,6 +1698,96 @@
       "contentSha256": "7a297e0965b26ce00c6c1540e3d5a7f7f54f0ab91437bafaf764c956854ae321",
       "url": "https://github.com/dorylab/cockroachdb-studio/releases/download/v0.1.0/dory.cockroachdb-studio-0.1.0-linux-arm64.doryapp",
       "changelog": "https://github.com/dorylab/cockroachdb-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.presto-studio",
+      "type": "datasource",
+      "name": "Presto Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "description": "Read-only Presto data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "presto",
+      "driverName": "Presto",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135828,
+      "sha256": "936496b7f69d110f13949dbc1f51f3ff05f17c0fda819b340c829bc947773750",
+      "contentSha256": "5c823ed1b76030b261d2d2b6c20195d671a4e6b6d6fef46db55d834b46a887f9",
+      "url": "https://github.com/dorylab/presto-studio/releases/download/v0.1.0/dory.presto-studio-0.1.0-darwin-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/presto-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.presto-studio",
+      "type": "datasource",
+      "name": "Presto Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "x64",
+      "description": "Read-only Presto data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "presto",
+      "driverName": "Presto",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135827,
+      "sha256": "7c77052e051bdca96183e53ecfcb221352de45384035979a518a962519308f94",
+      "contentSha256": "7a710910c71e5a4485722e134aa084d58ee02fe050c9780efe25498c92b0fc7e",
+      "url": "https://github.com/dorylab/presto-studio/releases/download/v0.1.0/dory.presto-studio-0.1.0-linux-x64.doryapp",
+      "changelog": "https://github.com/dorylab/presto-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.presto-studio",
+      "type": "datasource",
+      "name": "Presto Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "description": "Read-only Presto data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "presto",
+      "driverName": "Presto",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135825,
+      "sha256": "b642532c63cb35725189c5cb5bf446e757e9614dea97a11c7b6f351c2af87759",
+      "contentSha256": "7555dd3c065c97c89ff167808c96ea30da4dc05ef7209b5f65d5dbe1d2620a70",
+      "url": "https://github.com/dorylab/presto-studio/releases/download/v0.1.0/dory.presto-studio-0.1.0-linux-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/presto-studio/releases/tag/v0.1.0"
     }
   ]
 }
