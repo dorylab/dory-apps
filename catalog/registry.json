@@ -98,6 +98,16 @@
     "workflow": ".github/workflows/ci.yml",
     "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
   },
+  "dory.turso-studio": {
+    "description": "Read-only Turso data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "id": "dory.turso-studio",
+    "manifestSha256": "ec2d1fd70a4e51c9bf795c2c46a309d11dc1a226d8b4bed0dc89ae344851fa82",
+    "publisher": "dorylab",
+    "repository": "dorylab/turso-studio",
+    "screenshots": [],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
+  },
   "dory.web-data": {
     "description": "Collect and explore web data on Apple silicon Macs. Work, charts, reports and Knowledge can read saved snapshots without contacting websites.",
     "id": "dory.web-data",

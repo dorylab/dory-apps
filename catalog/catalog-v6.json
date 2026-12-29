@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 23,
+  "revision": 24,
   "apps": [
     {
       "id": "dory.discover",
@@ -1788,6 +1788,96 @@
       "contentSha256": "7555dd3c065c97c89ff167808c96ea30da4dc05ef7209b5f65d5dbe1d2620a70",
       "url": "https://github.com/dorylab/presto-studio/releases/download/v0.1.0/dory.presto-studio-0.1.0-linux-arm64.doryapp",
       "changelog": "https://github.com/dorylab/presto-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.turso-studio",
+      "type": "datasource",
+      "name": "Turso Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "description": "Read-only Turso data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "turso",
+      "driverName": "Turso",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135360,
+      "sha256": "770f1d2826084f0937692c5bc98391719d7447bac03cb05b2eb59e6105970843",
+      "contentSha256": "bc0e451169b739c3bb59c722f2b32a1e257b30ce7c99fa2b3b5d778eade63276",
+      "url": "https://github.com/dorylab/turso-studio/releases/download/v0.1.0/dory.turso-studio-0.1.0-darwin-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/turso-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.turso-studio",
+      "type": "datasource",
+      "name": "Turso Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "x64",
+      "description": "Read-only Turso data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "turso",
+      "driverName": "Turso",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135359,
+      "sha256": "c29e8365fd51e977acd21737adff089c22d358bf1489ddd8e1a2c4551289fefa",
+      "contentSha256": "a7542d3a52f864bd9aafd5ebb98774823fa864becf1e1723cc27ae597d73f459",
+      "url": "https://github.com/dorylab/turso-studio/releases/download/v0.1.0/dory.turso-studio-0.1.0-linux-x64.doryapp",
+      "changelog": "https://github.com/dorylab/turso-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.turso-studio",
+      "type": "datasource",
+      "name": "Turso Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "description": "Read-only Turso data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "turso",
+      "driverName": "Turso",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135358,
+      "sha256": "40df473d1f99338a32f2f33595f67a7d1b2b6ef4112479c6bfd8bce022506390",
+      "contentSha256": "51bda1a9477831d77e6ede8c9784f6c043324e2b7f147972f9523d7558122cdf",
+      "url": "https://github.com/dorylab/turso-studio/releases/download/v0.1.0/dory.turso-studio-0.1.0-linux-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/turso-studio/releases/tag/v0.1.0"
     }
   ]
 }

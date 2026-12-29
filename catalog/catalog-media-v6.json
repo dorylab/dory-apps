@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 23,
+  "revision": 24,
   "apps": [
     {
       "id": "dory.discover",
@@ -223,6 +223,21 @@
     {
       "id": "dory.presto-studio",
       "sha256": "b642532c63cb35725189c5cb5bf446e757e9614dea97a11c7b6f351c2af87759",
+      "screenshots": []
+    },
+    {
+      "id": "dory.turso-studio",
+      "sha256": "770f1d2826084f0937692c5bc98391719d7447bac03cb05b2eb59e6105970843",
+      "screenshots": []
+    },
+    {
+      "id": "dory.turso-studio",
+      "sha256": "c29e8365fd51e977acd21737adff089c22d358bf1489ddd8e1a2c4551289fefa",
+      "screenshots": []
+    },
+    {
+      "id": "dory.turso-studio",
+      "sha256": "40df473d1f99338a32f2f33595f67a7d1b2b6ef4112479c6bfd8bce022506390",
       "screenshots": []
     }
   ]
