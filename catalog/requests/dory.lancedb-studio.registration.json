@@ -1,0 +1,23 @@
+{
+    "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
+    "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
+    "id": "dory.lancedb-studio",
+    "publisher": "dorylab",
+    "repository": "dorylab/lancedb-studio",
+    "screenshots": [
+        "studio-gallery.png",
+        "studio-similar.png",
+        "studio-embeddings.png",
+        "playground.png",
+        "studio-table.png",
+        "studio-sql.png",
+        "studio-sql-save.png",
+        "studio-history.png",
+        "studio-filter.png",
+        "studio-filter-dark.png",
+        "studio-explorer.png",
+        "studio-versions.png"
+    ],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "bc6e2552614cb5a0efc3bafb9ad153dd16d1ed5b6de5a0361bcffbb3e0fefb6d"
+}
