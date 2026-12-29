@@ -78,6 +78,16 @@
     "workflow": ".github/workflows/ci.yml",
     "workflowSha256": "b34633f5a5fcf4d462a7e811c9a4019aae4f80a423f9e3b1b23653a8a44add7d"
   },
+  "dory.oceanbase-studio": {
+    "description": "Read-only OceanBase data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "id": "dory.oceanbase-studio",
+    "manifestSha256": "ae79d238c541ee043a01dc8f3447bf6701d7fe93519b9dc0230a00166891336d",
+    "publisher": "dorylab",
+    "repository": "dorylab/oceanbase-studio",
+    "screenshots": [],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
+  },
   "dory.pglite-studio": {
     "description": "Read-only PGlite data source for Dory Explorer, Work, charts, reports and Knowledge.",
     "id": "dory.pglite-studio",

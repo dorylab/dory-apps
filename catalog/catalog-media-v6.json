@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 27,
+  "revision": 28,
   "apps": [
     {
       "id": "dory.discover",
@@ -268,6 +268,21 @@
     {
       "id": "dory.trino-studio",
       "sha256": "96eaa14f5c782342493926dac722d60ccd2e91940003cac7157160131d9c3d6e",
+      "screenshots": []
+    },
+    {
+      "id": "dory.oceanbase-studio",
+      "sha256": "397099cc16ea1d325b416b9f44b53323fa8c628ef7d023409448eb6e8647cfcd",
+      "screenshots": []
+    },
+    {
+      "id": "dory.oceanbase-studio",
+      "sha256": "dda271a15a7fac792e865168955b6aebb8fd4a6c654a73367ebec8b514ba37d9",
+      "screenshots": []
+    },
+    {
+      "id": "dory.oceanbase-studio",
+      "sha256": "24fce81226ff739ac0bba3c04b5e19ec26310a7daf03252288abc9102c32a247",
       "screenshots": []
     }
   ]

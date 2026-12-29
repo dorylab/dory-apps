@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 27,
+  "revision": 28,
   "apps": [
     {
       "id": "dory.discover",
@@ -2058,6 +2058,96 @@
       "contentSha256": "396b00be9437187dbf9642fc826371e44507577a9484ec09b389e868471c5345",
       "url": "https://github.com/dorylab/trino-studio/releases/download/v0.1.0/dory.trino-studio-0.1.0-linux-arm64.doryapp",
       "changelog": "https://github.com/dorylab/trino-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.oceanbase-studio",
+      "type": "datasource",
+      "name": "OceanBase Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "description": "Read-only OceanBase data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "oceanbase",
+      "driverName": "OceanBase",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 644289,
+      "sha256": "397099cc16ea1d325b416b9f44b53323fa8c628ef7d023409448eb6e8647cfcd",
+      "contentSha256": "2b4ce968a13943fd4e464a34cf806d4b3481183e717595581f134868f91c84dd",
+      "url": "https://github.com/dorylab/oceanbase-studio/releases/download/v0.1.0/dory.oceanbase-studio-0.1.0-darwin-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/oceanbase-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.oceanbase-studio",
+      "type": "datasource",
+      "name": "OceanBase Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "x64",
+      "description": "Read-only OceanBase data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "oceanbase",
+      "driverName": "OceanBase",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 644287,
+      "sha256": "dda271a15a7fac792e865168955b6aebb8fd4a6c654a73367ebec8b514ba37d9",
+      "contentSha256": "02309ea6621c9f51af79de757ecb1458c4e4640b7ee74cfb93dbf873ba44f64e",
+      "url": "https://github.com/dorylab/oceanbase-studio/releases/download/v0.1.0/dory.oceanbase-studio-0.1.0-linux-x64.doryapp",
+      "changelog": "https://github.com/dorylab/oceanbase-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.oceanbase-studio",
+      "type": "datasource",
+      "name": "OceanBase Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "description": "Read-only OceanBase data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "oceanbase",
+      "driverName": "OceanBase",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 644287,
+      "sha256": "24fce81226ff739ac0bba3c04b5e19ec26310a7daf03252288abc9102c32a247",
+      "contentSha256": "0fd39068b671da396792e5c63fb4a72bb7b8951e6ac3601aad0dd0dbe1d8f3e5",
+      "url": "https://github.com/dorylab/oceanbase-studio/releases/download/v0.1.0/dory.oceanbase-studio-0.1.0-linux-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/oceanbase-studio/releases/tag/v0.1.0"
     }
   ]
 }
