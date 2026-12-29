@@ -25,7 +25,7 @@
     "contractSha256": "281673b96bfd250e068a18a14b3f5bf829c74c34c8b467066fbb3f6a42803e5e",
     "description": "Compare vector search results and run read-only SQL on pinned snapshots. Work can read data and request version-checked changes to local rows.",
     "id": "dory.lancedb-studio",
-    "manifestSha256": "7d8f37212ddacca7898c52aefa76e2d7140b1781e256d787e18892dd8b30ff54",
+    "manifestSha256": "a1416ad5c485579e3550d541a33c1a5b63b97b9288e4bd3771dfe00de85ceb47",
     "publisher": "dorylab",
     "repository": "dorylab/lancedb-studio",
     "screenshots": [

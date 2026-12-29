@@ -2,21 +2,72 @@
     "id": "dory.lancedb-studio",
     "name": "LanceDB Studio",
     "publisher": "dorylab",
-    "version": "1.3.0",
-    "minHostVersion": "0.40.1",
+    "version": "1.5.0",
+    "minHostVersion": "0.45.0",
     "backend": {
         "runtime": "javascript",
         "abiVersion": 1,
         "entry": "backend/index.js",
         "contract": "backend/contract.json",
         "methods": {
-            "listDatasets": {
+            "analyzeRows": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [],
+                "driverMethods": [
+                    "analyzeRows"
+                ]
+            },
+            "deleteItem": {
                 "views": [
                     "datasets",
                     "versions"
                 ],
                 "permissions": [
-                    "catalog.list"
+                    "kv.write"
+                ]
+            },
+            "describeSnapshot": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [],
+                "driverMethods": [
+                    "describeSnapshot"
+                ]
+            },
+            "embedQuery": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [
+                    "ai.embed",
+                    "data.export"
+                ]
+            },
+            "exportRows": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [],
+                "driverMethods": [
+                    "exportRows"
+                ]
+            },
+            "findSimilar": {
+                "views": [
+                    "datasets"
+                ],
+                "permissions": [
+                    "schema.read"
+                ],
+                "driverMethods": [
+                    "searchSimilar"
                 ]
             },
             "getDatasetPage": {
@@ -37,15 +88,12 @@
                     "data.scan"
                 ]
             },
-            "findSimilar": {
+            "getReplay": {
                 "views": [
                     "datasets"
                 ],
                 "permissions": [
-                    "schema.read"
-                ],
-                "driverMethods": [
-                    "searchSimilar"
+                    "kv.read"
                 ]
             },
             "getVersions": {
@@ -57,14 +105,31 @@
                     "listVersions"
                 ]
             },
-            "describeSnapshot": {
+            "listDatasets": {
                 "views": [
                     "datasets",
                     "versions"
                 ],
-                "permissions": [],
-                "driverMethods": [
-                    "describeSnapshot"
+                "permissions": [
+                    "catalog.list"
+                ]
+            },
+            "listModels": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [
+                    "ai.models.read"
+                ]
+            },
+            "listSaved": {
+                "views": [
+                    "datasets",
+                    "versions"
+                ],
+                "permissions": [
+                    "kv.read"
                 ]
             },
             "queryRows": {
@@ -87,33 +152,17 @@
                     "readRow"
                 ]
             },
-            "searchRows": {
-                "views": [
-                    "datasets",
-                    "versions"
-                ],
-                "permissions": [],
-                "driverMethods": [
-                    "searchRows"
-                ]
-            },
-            "analyzeRows": {
-                "views": [
-                    "datasets",
-                    "versions"
-                ],
-                "permissions": [],
-                "driverMethods": [
-                    "analyzeRows"
-                ]
-            },
-            "listSaved": {
+            "rerankRows": {
                 "views": [
                     "datasets",
                     "versions"
                 ],
                 "permissions": [
-                    "kv.read"
+                    "ai.rerank",
+                    "data.export"
+                ],
+                "driverMethods": [
+                    "readRerankFields"
                 ]
             },
             "saveItem": {
@@ -126,63 +175,14 @@
                     "kv.write"
                 ]
             },
-            "deleteItem": {
-                "views": [
-                    "datasets",
-                    "versions"
-                ],
-                "permissions": [
-                    "kv.write"
-                ]
-            },
-            "exportRows": {
+            "searchRows": {
                 "views": [
                     "datasets",
                     "versions"
                 ],
                 "permissions": [],
                 "driverMethods": [
-                    "exportRows"
-                ]
-            },
-            "getReplay": {
-                "views": [
-                    "datasets"
-                ],
-                "permissions": [
-                    "kv.read"
-                ]
-            },
-            "listModels": {
-                "views": [
-                    "datasets",
-                    "versions"
-                ],
-                "permissions": [
-                    "ai.models.read"
-                ]
-            },
-            "embedQuery": {
-                "views": [
-                    "datasets",
-                    "versions"
-                ],
-                "permissions": [
-                    "ai.embed",
-                    "data.export"
-                ]
-            },
-            "rerankRows": {
-                "views": [
-                    "datasets",
-                    "versions"
-                ],
-                "permissions": [
-                    "ai.rerank",
-                    "data.export"
-                ],
-                "driverMethods": [
-                    "readRerankFields"
+                    "searchRows"
                 ]
             }
         }
@@ -217,16 +217,36 @@
             "snapshotSqlPage",
             "exportRows",
             "objectStorage",
-            "readRerankFields"
+            "readRerankFields",
+            "describeMetadata",
+            "workCount",
+            "workQuery",
+            "workSearch"
         ],
         "reads": [
+            {
+                "method": "describeMetadata",
+                "description": "Return authoritative field names, Arrow types and nullability for {table}. No database is required."
+            },
+            {
+                "method": "workCount",
+                "description": "Count all matching rows at the source. Use {table, filter?: [{column, op: \"eq\", value: \"text\"}], version?}. Omit version for the latest table."
+            },
+            {
+                "method": "workQuery",
+                "description": "Read scalar columns for charts or reports using {table, columns: [\"id\", \"name\"], filter?: [{column, op: \"eq\", value: \"text\"}], version?, pageSize?: 1-50}. Work continues pinned pages automatically. Omit version to refresh later. Never supply doryPage."
+            },
+            {
+                "method": "workSearch",
+                "description": "Rank {table, columns, mode: \"vector\"|\"fts\"|\"hybrid\", topK, filter?}. Set the outer topK to the requested K too. Vector and hybrid need vectorColumn, metric: \"cosine\"|\"l2\"|\"dot\" and either rowId with version or a numeric vector. FTS and hybrid need textColumn and text. At most 200 hits. Use scalar result columns."
+            },
             {
                 "method": "listVersions",
                 "description": "List versions for {table}. The highest version is the latest."
             },
             {
                 "method": "queryRows",
-                "description": "Read {table, version, offset:0, limit:10, columns:[...], filter?:[{column, op:\"eq\", value:\"...\"}]} using the latest listVersions version. Results include rowId strings, distinct from application ids and offsets. Inspect the exact row before changes."
+                "description": "Legacy row inspection before writes. For analysis, prefer workQuery. Read {table, version, offset:0, limit:10, columns:[...], filter?:[{column, op:\"eq\", value:\"...\"}]} using the latest listVersions version. Results include rowId strings, distinct from application ids and offsets. Inspect the exact row before changes."
             }
         ],
         "id": "lancedb",
