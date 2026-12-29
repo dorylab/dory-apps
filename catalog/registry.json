@@ -12,7 +12,7 @@
   "dory.elasticsearch-studio": {
     "description": "Explore logs, compare search relevance and inspect Elasticsearch indices. Work can search and request single-document changes.",
     "id": "dory.elasticsearch-studio",
-    "manifestSha256": "5338c35674bb0cf7b1ab5873745fb00687eac19007bc3bd66b8ce20d2d694cee",
+    "manifestSha256": "add4d11db7fcec4243f4d913b87af5d771a2dd35a9684f628511e84ed69085d4",
     "publisher": "dory",
     "repository": "dorylab/elasticsearch-studio",
     "screenshots": [
