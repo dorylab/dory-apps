@@ -24,7 +24,7 @@ LanceDB Studio 1.2.0 opens pinned table versions in the native Dory SQL Console.
 
 ## Developer Kit
 
-Download the [portable App Kit 1.1.0](https://github.com/dorylab/dory-apps/releases/download/app-kit-v1.1.0/Dory-App-Kit-1.1.0.zip). It includes six npm packages, localized documentation and the [Agent Skill](https://github.com/dorylab/skills). With Node.js 24 and npm, run the following from a fresh directory. Third-party dependencies may require an internet connection.
+Download the [portable App Kit 1.2.0](https://github.com/dorylab/dory-apps/releases/download/app-kit-v1.2.0/Dory-App-Kit-1.2.0.zip). It includes six npm packages, localized documentation and the [Agent Skill](https://github.com/dorylab/skills). With Node.js 24 and npm, run the following from a fresh directory. Third-party dependencies may require an internet connection.
 
 ```sh
 node /path/to/kit/create.mjs my-db --template remote-driver --yes
@@ -34,6 +34,8 @@ npm run check
 ```
 
 Choose `directory-driver` for a local directory. Both templates use Dory Explorer on hosts 0.44.0 or later. Edit the database operations in `driver/src/index.ts`.
+
+Use the `orders-example` template with Dory 0.45.1 or newer to try source aggregation, pagination, chart and report snapshots, and Knowledge metadata. See the [Work guide](https://github.com/dorylab/dory/blob/v0.45.1/docs/apps/work.md).
 
 ## Release verification
 
