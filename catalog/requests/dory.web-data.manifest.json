@@ -1,0 +1,121 @@
+{
+    "id": "dory.web-data",
+    "name": "Web Data",
+    "publisher": "dorylab",
+    "version": "0.5.1",
+    "minHostVersion": "0.45.0",
+    "schemaVersion": 2,
+    "apiVersion": 1,
+    "ui": {
+        "root": "frontend/out",
+        "entry": "/"
+    },
+    "type": "datasource",
+    "driver": {
+        "capabilities": [
+            "catalog.list",
+            "schema.read",
+            "data.scan"
+        ],
+        "methods": [
+            "checkEnvironment",
+            "collect",
+            "listSnapshots",
+            "exportSnapshot",
+            "browserSession",
+            "collectWithBrowser",
+            "setDataMode",
+            "describeMetadata",
+            "snapshotRows"
+        ],
+        "reads": [
+            {
+                "method": "describeMetadata",
+                "description": "Read the schema of one saved snapshot. {table}."
+            },
+            {
+                "method": "snapshotRows",
+                "description": "Read all saved rows, optionally filtered. {table, columns?, filter?: text, latest?: boolean, pageSize?: 1-50}. latest selects the newest saved snapshot of the same request. No site is contacted."
+            }
+        ],
+        "browserSites": [
+            {
+                "id": "bilibili",
+                "home": "https://www.bilibili.com/",
+                "login": "https://passport.bilibili.com/login",
+                "resourceOrigins": [
+                    "https://api.bilibili.com",
+                    "https://s1.hdslb.com",
+                    "https://s2.hdslb.com",
+                    "https://s3.hdslb.com",
+                    "https://i0.hdslb.com",
+                    "https://i1.hdslb.com",
+                    "https://i2.hdslb.com",
+                    "https://static.geetest.com",
+                    "https://api.geetest.com",
+                    "https://api.geevisit.com",
+                    "https://static.geevisit.com"
+                ]
+            },
+            {
+                "id": "zhihu",
+                "home": "https://www.zhihu.com/",
+                "login": "https://www.zhihu.com/signin",
+                "resourceOrigins": [
+                    "https://static.zhihu.com",
+                    "https://static.zhimg.com",
+                    "https://picx.zhimg.com",
+                    "https://pic1.zhimg.com",
+                    "https://pic2.zhimg.com",
+                    "https://pic3.zhimg.com",
+                    "https://pic4.zhimg.com",
+                    "https://static.geetest.com",
+                    "https://api.geetest.com",
+                    "https://api.geevisit.com",
+                    "https://static.geevisit.com"
+                ]
+            }
+        ],
+        "id": "web-data",
+        "name": "Web Data",
+        "entry": "driver/index.cjs",
+        "fields": [
+            {
+                "key": "directory",
+                "kind": "directory",
+                "required": true
+            }
+        ]
+    },
+    "workspace": {
+        "mode": "composed",
+        "defaultView": "home",
+        "views": [
+            {
+                "id": "home",
+                "title": "Collect",
+                "titleI18n": {
+                    "zh": "采集工作台",
+                    "ja": "収集",
+                    "es": "Recopilar"
+                },
+                "path": "/"
+            },
+            {
+                "id": "history",
+                "title": "History",
+                "titleI18n": {
+                    "zh": "采集历史",
+                    "ja": "収集履歴",
+                    "es": "Historial"
+                },
+                "path": "/history/"
+            },
+            {
+                "id": "explorer",
+                "builtin": "dory.explorer"
+            }
+        ],
+        "standalone": true
+    }
+}

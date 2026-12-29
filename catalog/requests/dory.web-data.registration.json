@@ -1,0 +1,9 @@
+{
+    "id": "dory.web-data",
+    "publisher": "dorylab",
+    "repository": "dorylab/web-data",
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "f88c309917ac33bfe1c8c961ae1180864f0642fc4637142ff7e43817b11467bc",
+    "description": "Collect and explore web data on Apple silicon Macs. Work, charts, reports and Knowledge can read saved snapshots without contacting websites.",
+    "screenshots": []
+}
