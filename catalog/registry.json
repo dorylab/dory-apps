@@ -57,5 +57,15 @@
     ],
     "workflow": ".github/workflows/ci.yml",
     "workflowSha256": "b34633f5a5fcf4d462a7e811c9a4019aae4f80a423f9e3b1b23653a8a44add7d"
+  },
+  "dory.web-data": {
+    "description": "Collect and explore web data on Apple silicon Macs. Work, charts, reports and Knowledge can read saved snapshots without contacting websites.",
+    "id": "dory.web-data",
+    "manifestSha256": "a09b81e9cd2f1582d3d9565488e41728d197141c1b7ef5e016ae150865a5a5c1",
+    "publisher": "dorylab",
+    "repository": "dorylab/web-data",
+    "screenshots": [],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "f88c309917ac33bfe1c8c961ae1180864f0642fc4637142ff7e43817b11467bc"
   }
 }
