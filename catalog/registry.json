@@ -108,6 +108,16 @@
     "workflow": ".github/workflows/ci.yml",
     "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
   },
+  "dory.trino-studio": {
+    "description": "Read-only Trino data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "id": "dory.trino-studio",
+    "manifestSha256": "f03ff386ab26fb452c012692b0ae2a599be1cd62654e67df7d3db0b4bb273483",
+    "publisher": "dorylab",
+    "repository": "dorylab/trino-studio",
+    "screenshots": [],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
+  },
   "dory.turso-studio": {
     "description": "Read-only Turso data source for Dory Explorer, Work, charts, reports and Knowledge.",
     "id": "dory.turso-studio",

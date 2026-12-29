@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 26,
+  "revision": 27,
   "apps": [
     {
       "id": "dory.discover",
@@ -253,6 +253,21 @@
     {
       "id": "dory.libsql-studio",
       "sha256": "da86a9b45557e6358e39325e2bb7f7f0574223912634760c12f958470e98caf1",
+      "screenshots": []
+    },
+    {
+      "id": "dory.trino-studio",
+      "sha256": "620e98ea81fb1a1455c1a16b1ff41c210ae8baf586938280d6443786ed658706",
+      "screenshots": []
+    },
+    {
+      "id": "dory.trino-studio",
+      "sha256": "3d7b4bc36dfa097da9f1fc5da29f4b76b3de3269d4f2ea02a6a7de2018e3030f",
+      "screenshots": []
+    },
+    {
+      "id": "dory.trino-studio",
+      "sha256": "96eaa14f5c782342493926dac722d60ccd2e91940003cac7157160131d9c3d6e",
       "screenshots": []
     }
   ]

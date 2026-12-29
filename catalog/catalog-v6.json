@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 26,
+  "revision": 27,
   "apps": [
     {
       "id": "dory.discover",
@@ -1968,6 +1968,96 @@
       "contentSha256": "5fc2b9a75d3db61f19088122cce17f1cb9cdcb2885576d27f3d1c09790c816dd",
       "url": "https://github.com/dorylab/libsql-studio/releases/download/v0.1.0/dory.libsql-studio-0.1.0-linux-arm64.doryapp",
       "changelog": "https://github.com/dorylab/libsql-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.trino-studio",
+      "type": "datasource",
+      "name": "Trino Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "description": "Read-only Trino data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "trino",
+      "driverName": "Trino",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135664,
+      "sha256": "620e98ea81fb1a1455c1a16b1ff41c210ae8baf586938280d6443786ed658706",
+      "contentSha256": "f47fcdfd35508fa17a34c21d8a4fd15560a714610da31c1b1c8ceda5d8a12154",
+      "url": "https://github.com/dorylab/trino-studio/releases/download/v0.1.0/dory.trino-studio-0.1.0-darwin-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/trino-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.trino-studio",
+      "type": "datasource",
+      "name": "Trino Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "x64",
+      "description": "Read-only Trino data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "trino",
+      "driverName": "Trino",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135659,
+      "sha256": "3d7b4bc36dfa097da9f1fc5da29f4b76b3de3269d4f2ea02a6a7de2018e3030f",
+      "contentSha256": "c1ad5dbe2ace3fcb77761f72b14ff3e028b1ac4b067a3c012eb783380be7458f",
+      "url": "https://github.com/dorylab/trino-studio/releases/download/v0.1.0/dory.trino-studio-0.1.0-linux-x64.doryapp",
+      "changelog": "https://github.com/dorylab/trino-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.trino-studio",
+      "type": "datasource",
+      "name": "Trino Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "description": "Read-only Trino data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "trino",
+      "driverName": "Trino",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 135660,
+      "sha256": "96eaa14f5c782342493926dac722d60ccd2e91940003cac7157160131d9c3d6e",
+      "contentSha256": "396b00be9437187dbf9642fc826371e44507577a9484ec09b389e868471c5345",
+      "url": "https://github.com/dorylab/trino-studio/releases/download/v0.1.0/dory.trino-studio-0.1.0-linux-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/trino-studio/releases/tag/v0.1.0"
     }
   ]
 }
