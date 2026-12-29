@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 19,
+  "revision": 20,
   "apps": [
     {
       "id": "dory.discover",
@@ -1434,6 +1434,90 @@
       "url": "https://github.com/dorylab/databend-driver/releases/download/v0.4.0/dory.databend-studio-0.4.0-linux-arm64.doryapp",
       "changelog": "https://github.com/dorylab/databend-driver/releases/tag/v0.4.0",
       "screenshot": "https://github.com/dorylab/databend-driver/releases/download/v0.4.0/time-travel.png"
+    },
+    {
+      "id": "dory.redis-studio",
+      "type": "datasource",
+      "name": "Redis Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "description": "Read-only Redis data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "redis",
+      "driverName": "Redis",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan"
+      ],
+      "methods": [
+        "describeMetadata",
+        "inspectKeys"
+      ],
+      "size": 254456,
+      "sha256": "48dc6f801f3253e6224d809c54788e37cd40ccd3570afd85908c23b0d27009d2",
+      "contentSha256": "6a8cacd0e17a54f0a4c3ed2b903ad20ac543132ae6085c564cce6126d24b5b3b",
+      "url": "https://github.com/dorylab/redis-studio/releases/download/v0.1.0/dory.redis-studio-0.1.0-darwin-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.redis-studio",
+      "type": "datasource",
+      "name": "Redis Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "x64",
+      "description": "Read-only Redis data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "redis",
+      "driverName": "Redis",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan"
+      ],
+      "methods": [
+        "describeMetadata",
+        "inspectKeys"
+      ],
+      "size": 254455,
+      "sha256": "8efbd40ddaeb35d257d018b51dd70e9f60b71042c78b6398ae3b3dbe8c4b06a5",
+      "contentSha256": "af20cdb9c0584059f9b8592c80695168a89c780b20030de2f74598ef4af86023",
+      "url": "https://github.com/dorylab/redis-studio/releases/download/v0.1.0/dory.redis-studio-0.1.0-linux-x64.doryapp",
+      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.redis-studio",
+      "type": "datasource",
+      "name": "Redis Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "description": "Read-only Redis data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "redis",
+      "driverName": "Redis",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan"
+      ],
+      "methods": [
+        "describeMetadata",
+        "inspectKeys"
+      ],
+      "size": 254453,
+      "sha256": "616d94099837e8776c79fe05a908a5a0a71da8ce69bb22aeb713d90eae9b5482",
+      "contentSha256": "fd1f914db0cdd70b08c3c5b22001a6b91b2563a52225db65297aad0b12b15acc",
+      "url": "https://github.com/dorylab/redis-studio/releases/download/v0.1.0/dory.redis-studio-0.1.0-linux-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.1.0"
     }
   ]
 }

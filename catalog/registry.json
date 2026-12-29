@@ -58,6 +58,16 @@
     "workflow": ".github/workflows/ci.yml",
     "workflowSha256": "b34633f5a5fcf4d462a7e811c9a4019aae4f80a423f9e3b1b23653a8a44add7d"
   },
+  "dory.redis-studio": {
+    "description": "Read-only Redis data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "id": "dory.redis-studio",
+    "manifestSha256": "cd81caef755759c4fb6a398e156a6fdb9e376c9a1536fa90242e007d08061b61",
+    "publisher": "dorylab",
+    "repository": "dorylab/redis-studio",
+    "screenshots": [],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
+  },
   "dory.web-data": {
     "description": "Collect and explore web data on Apple silicon Macs. Work, charts, reports and Knowledge can read saved snapshots without contacting websites.",
     "id": "dory.web-data",
