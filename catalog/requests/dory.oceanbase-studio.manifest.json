@@ -1,0 +1,142 @@
+{
+    "id": "dory.oceanbase-studio",
+    "name": "OceanBase Studio",
+    "publisher": "dorylab",
+    "version": "0.1.0",
+    "minHostVersion": "0.46.0",
+    "schemaVersion": 2,
+    "apiVersion": 2,
+    "ui": {
+        "root": "frontend/out",
+        "entry": "/"
+    },
+    "type": "datasource",
+    "driver": {
+        "capabilities": [
+            "catalog.list",
+            "schema.read",
+            "data.scan",
+            "catalog.databases",
+            "sql.execute"
+        ],
+        "methods": [
+            "describeMetadata",
+            "sqlRead_aggregate"
+        ],
+        "reads": [
+            {
+                "method": "describeMetadata",
+                "description": "Describe table fields and their origin. Arguments: {table, database?}."
+            },
+            {
+                "method": "sqlRead_aggregate",
+                "description": "Read a source aggregate. Arguments: {table, database?, groupBy?: column, operation: COUNT|SUM|AVG|MIN|MAX, column?: column (required unless COUNT)}. Use exact table and column names from Explorer."
+            }
+        ],
+        "id": "oceanbase",
+        "name": "OceanBase",
+        "entry": "driver/index.cjs",
+        "fields": [
+            {
+                "key": "host",
+                "kind": "text",
+                "label": "Host",
+                "labelI18n": {
+                    "zh": "主机",
+                    "ja": "ホスト",
+                    "es": "Servidor"
+                },
+                "required": true
+            },
+            {
+                "key": "port",
+                "kind": "number",
+                "label": "Port",
+                "labelI18n": {
+                    "zh": "端口",
+                    "ja": "ポート",
+                    "es": "Puerto"
+                },
+                "required": true
+            },
+            {
+                "key": "username",
+                "kind": "text",
+                "label": "Username",
+                "labelI18n": {
+                    "zh": "用户名",
+                    "ja": "ユーザー名",
+                    "es": "Usuario"
+                },
+                "required": true
+            },
+            {
+                "key": "password",
+                "kind": "password",
+                "label": "Password",
+                "labelI18n": {
+                    "zh": "密码",
+                    "ja": "パスワード",
+                    "es": "Contraseña"
+                },
+                "required": false
+            },
+            {
+                "key": "database",
+                "kind": "text",
+                "label": "Database",
+                "labelI18n": {
+                    "zh": "数据库",
+                    "ja": "データベース",
+                    "es": "Base de datos"
+                },
+                "required": true
+            },
+            {
+                "key": "tls",
+                "kind": "select",
+                "label": "TLS mode",
+                "labelI18n": {
+                    "zh": "TLS 模式",
+                    "ja": "TLS モード",
+                    "es": "Modo TLS"
+                },
+                "required": true,
+                "options": [
+                    "Verify",
+                    "Disabled"
+                ]
+            },
+            {
+                "key": "ca",
+                "kind": "textarea",
+                "label": "CA certificate (PEM)",
+                "labelI18n": {
+                    "zh": "CA 证书（PEM）",
+                    "ja": "CA 証明書 (PEM)",
+                    "es": "Certificado CA (PEM)"
+                },
+                "required": false,
+                "when": {
+                    "key": "tls",
+                    "value": "Verify"
+                }
+            }
+        ],
+        "analyticDialect": "mysql"
+    },
+    "workspace": {
+        "mode": "composed",
+        "defaultView": "explorer",
+        "views": [
+            {
+                "id": "explorer",
+                "builtin": "dory.explorer"
+            },
+            {
+                "id": "sql",
+                "builtin": "dory.sql-console"
+            }
+        ]
+    }
+}
