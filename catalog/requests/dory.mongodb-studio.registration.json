@@ -1,0 +1,12 @@
+{
+    "description": "Browse MongoDB documents, build aggregation pipelines and inspect schemas. Work can read collections and request single-document changes.",
+    "id": "dory.mongodb-studio",
+    "publisher": "dory",
+    "repository": "dorylab/mongodb-studio",
+    "screenshots": [
+        "workspace.png",
+        "pipeline.png"
+    ],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "b34633f5a5fcf4d462a7e811c9a4019aae4f80a423f9e3b1b23653a8a44add7d"
+}
