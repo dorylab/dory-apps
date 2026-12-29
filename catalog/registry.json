@@ -58,6 +58,16 @@
     "workflow": ".github/workflows/ci.yml",
     "workflowSha256": "b34633f5a5fcf4d462a7e811c9a4019aae4f80a423f9e3b1b23653a8a44add7d"
   },
+  "dory.pglite-studio": {
+    "description": "Read-only PGlite data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "id": "dory.pglite-studio",
+    "manifestSha256": "1d8540a97b42661bb472e96a9b89c7078fde1bd871923d2b45f0d916d3659fdb",
+    "publisher": "dorylab",
+    "repository": "dorylab/pglite-studio",
+    "screenshots": [],
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
+  },
   "dory.redis-studio": {
     "description": "Read-only Redis data source for Dory Explorer, Work, charts, reports and Knowledge.",
     "id": "dory.redis-studio",

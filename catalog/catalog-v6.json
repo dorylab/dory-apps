@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 20,
+  "revision": 21,
   "apps": [
     {
       "id": "dory.discover",
@@ -1518,6 +1518,96 @@
       "contentSha256": "fd1f914db0cdd70b08c3c5b22001a6b91b2563a52225db65297aad0b12b15acc",
       "url": "https://github.com/dorylab/redis-studio/releases/download/v0.1.0/dory.redis-studio-0.1.0-linux-arm64.doryapp",
       "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.pglite-studio",
+      "type": "datasource",
+      "name": "PGlite Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "description": "Read-only PGlite data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "pglite",
+      "driverName": "PGlite",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 222764,
+      "sha256": "ca8f26cee084448b3b687da1a4789caa28262a3f900c59a0beb09e1167fa8e5b",
+      "contentSha256": "907cd64ad2d77e64fb42d0120774c9712d0a6687abf9203b8959d69daf92ac2d",
+      "url": "https://github.com/dorylab/pglite-studio/releases/download/v0.1.0/dory.pglite-studio-0.1.0-darwin-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.pglite-studio",
+      "type": "datasource",
+      "name": "PGlite Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "x64",
+      "description": "Read-only PGlite data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "pglite",
+      "driverName": "PGlite",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 222761,
+      "sha256": "02f338dd006e281f501b725fb293f107d552ec67ec716411b2256733a0f03a21",
+      "contentSha256": "455a92e87e383de66c5d9193bbf89681e0918d91d542830a1e254cfea2cc4056",
+      "url": "https://github.com/dorylab/pglite-studio/releases/download/v0.1.0/dory.pglite-studio-0.1.0-linux-x64.doryapp",
+      "changelog": "https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0"
+    },
+    {
+      "id": "dory.pglite-studio",
+      "type": "datasource",
+      "name": "PGlite Studio",
+      "publisher": "dorylab",
+      "version": "0.1.0",
+      "apiVersion": 2,
+      "minHostVersion": "0.46.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "description": "Read-only PGlite data source for Dory Explorer, Work, charts, reports and Knowledge.",
+      "driverId": "pglite",
+      "driverName": "PGlite",
+      "capabilities": [
+        "catalog.list",
+        "schema.read",
+        "data.scan",
+        "catalog.databases",
+        "sql.execute"
+      ],
+      "methods": [
+        "describeMetadata",
+        "sqlRead_aggregate"
+      ],
+      "size": 222762,
+      "sha256": "12e9a473e09b2573eaf525e525747daacf535265fccab11d36e16f46cd94f983",
+      "contentSha256": "34b8453827e672386fb66a82fb779fe2c17fdc6ebc95fd09aee5e2db198bc329",
+      "url": "https://github.com/dorylab/pglite-studio/releases/download/v0.1.0/dory.pglite-studio-0.1.0-linux-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 20,
+  "revision": 21,
   "apps": [
     {
       "id": "dory.discover",
@@ -178,6 +178,21 @@
     {
       "id": "dory.redis-studio",
       "sha256": "616d94099837e8776c79fe05a908a5a0a71da8ce69bb22aeb713d90eae9b5482",
+      "screenshots": []
+    },
+    {
+      "id": "dory.pglite-studio",
+      "sha256": "ca8f26cee084448b3b687da1a4789caa28262a3f900c59a0beb09e1167fa8e5b",
+      "screenshots": []
+    },
+    {
+      "id": "dory.pglite-studio",
+      "sha256": "02f338dd006e281f501b725fb293f107d552ec67ec716411b2256733a0f03a21",
+      "screenshots": []
+    },
+    {
+      "id": "dory.pglite-studio",
+      "sha256": "12e9a473e09b2573eaf525e525747daacf535265fccab11d36e16f46cd94f983",
       "screenshots": []
     }
   ]
