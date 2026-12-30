@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 31,
+  "revision": 32,
   "apps": [
     {
       "id": "dory.discover",
@@ -2184,7 +2184,7 @@
       "type": "datasource",
       "name": "Redis Studio",
       "publisher": "dorylab",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "apiVersion": 2,
       "minHostVersion": "0.46.2",
       "platform": "darwin",
@@ -2209,11 +2209,11 @@
         "redisVerify",
         "planChanges"
       ],
-      "size": 541635,
-      "sha256": "45e92269f83a22bdcba6328f7caeeebd84f40fb65ac66fd1da3c8ca4ebc7a230",
-      "contentSha256": "f34b3cb2979fd19a3a0d7029979bd1ad9444deaf28f388b36710c0ba5c8f3a70",
-      "url": "https://github.com/dorylab/redis-studio/releases/download/v0.3.0/dory.redis-studio-0.3.0-darwin-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.3.0",
+      "size": 542066,
+      "sha256": "732c5f366c1535312fc4248be806c374f0c8aa654ef2a16dbcaec27bb1841d30",
+      "contentSha256": "f9609d6fabe42536ddf9c8fa05f489e9ff0dbce4c53e27ace1e07e035468a847",
+      "url": "https://github.com/dorylab/redis-studio/releases/download/v0.3.1/dory.redis-studio-0.3.1-darwin-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.3.1",
       "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/explorer.png"
     },
     {
@@ -2221,7 +2221,7 @@
       "type": "datasource",
       "name": "Redis Studio",
       "publisher": "dorylab",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "apiVersion": 2,
       "minHostVersion": "0.46.2",
       "platform": "linux",
@@ -2246,11 +2246,11 @@
         "redisVerify",
         "planChanges"
       ],
-      "size": 541840,
-      "sha256": "6f15a71dfe33889648bc6e12bd521faadefe6dc627e791550e186f8f381dd1a1",
-      "contentSha256": "ae87c4296d0a1185bd309c209d6f2aa89f4d348302a3582bc36a2ad3154bc165",
-      "url": "https://github.com/dorylab/redis-studio/releases/download/v0.3.0/dory.redis-studio-0.3.0-linux-x64.doryapp",
-      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.3.0",
+      "size": 542106,
+      "sha256": "8da9f86f9b09b36ee2263b4c547621fdf10eb6a599172ec2641d90759432001e",
+      "contentSha256": "b3049dfdde3954a7f6ca5ee989e75348110184fd16d923da47d777934923e781",
+      "url": "https://github.com/dorylab/redis-studio/releases/download/v0.3.1/dory.redis-studio-0.3.1-linux-x64.doryapp",
+      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.3.1",
       "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/explorer.png"
     },
     {
@@ -2258,7 +2258,7 @@
       "type": "datasource",
       "name": "Redis Studio",
       "publisher": "dorylab",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "apiVersion": 2,
       "minHostVersion": "0.46.2",
       "platform": "linux",
@@ -2283,11 +2283,11 @@
         "redisVerify",
         "planChanges"
       ],
-      "size": 541840,
-      "sha256": "200b96c2bd883a6e4cf79eed306ff69a760c01dc3159b60aaf8976da2463d58f",
-      "contentSha256": "892a4f18aed8cba3916adde3af84668c6176a9866c64a4782e57d321380ea3e4",
-      "url": "https://github.com/dorylab/redis-studio/releases/download/v0.3.0/dory.redis-studio-0.3.0-linux-arm64.doryapp",
-      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.3.0",
+      "size": 542104,
+      "sha256": "4e067900ce340395366de99ed33c2d518368e8b090c48b758a8a775782d1fedb",
+      "contentSha256": "6968eef5cb3f14f51090cf40bdcf7821da8337daa3cdbe32c4a1850ccabc16cb",
+      "url": "https://github.com/dorylab/redis-studio/releases/download/v0.3.1/dory.redis-studio-0.3.1-linux-arm64.doryapp",
+      "changelog": "https://github.com/dorylab/redis-studio/releases/tag/v0.3.1",
       "screenshot": "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/explorer.png"
     }
   ]

@@ -2,7 +2,7 @@
     "id": "dory.redis-studio",
     "name": "Redis Studio",
     "publisher": "dorylab",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "minHostVersion": "0.46.2",
     "schemaVersion": 2,
     "apiVersion": 2,
@@ -34,7 +34,7 @@
             "verify": "redisVerify",
             "batch": {
                 "planner": "planChanges",
-                "description": "Prepare only. Supply {action:delete|persist|expire,options?:{seconds:number},ids?:string[],selector?:{pattern:string}}. Use exactly one of ids or selector. Only expire requires seconds. Review each batch in Redis Studio."
+                "description": "Prepare only. Supply {action:delete|persist|expire,options?:{seconds?:number,type?:string},ids?:string[],selector?:{pattern:string}}. Use exactly one of ids or selector. Only expire accepts and requires seconds. Use options.type to restrict matches to string, hash, list, set, zset, stream or json. Review each batch in Redis Studio."
             }
         },
         "reads": [

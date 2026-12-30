@@ -111,7 +111,7 @@
   "dory.redis-studio": {
     "description": "Browse and edit seven Redis data types on standalone, Sentinel and Cluster connections. Review changes and manage expiry in batches.",
     "id": "dory.redis-studio",
-    "manifestSha256": "f45ec288aede75fc2f6cb28d334bc4d6ea7e3a640d0bb8163292e147e9959388",
+    "manifestSha256": "965222978acec8e05836bf93c3e284f416df8d2d25d7b746c65e511a715941ab",
     "publisher": "dorylab",
     "repository": "dorylab/redis-studio",
     "screenshots": [],
