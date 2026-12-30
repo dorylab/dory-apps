@@ -27,6 +27,12 @@ Dory 0.43.0 and other v4 clients retain LanceDB Studio 1.1.1, Elasticsearch Stud
 
 LanceDB Studio 1.2.0 opens pinned table versions in the native Dory SQL Console. The v2 catalog retains LanceDB Studio 1.1.1 and the original catalog retains 1.0.0. Updating the host does not change existing connections. See the [Studio guide](https://github.com/dorylab/lancedb-studio/blob/v1.2.0/README.md) for the offline demo and optional model permissions.
 
+## Redis Studio
+
+[Redis Studio 0.3.0](https://github.com/dorylab/redis-studio/releases/tag/v0.3.0) is available in App Center on Apple silicon Macs and self-hosted Linux x64 and arm64 servers. Upgrade to [Dory 0.47.0](https://github.com/dorylab/dory/releases/tag/v0.47.0) or later before updating the plugin. Existing standalone connections keep their settings.
+
+Browse seven data types on standalone, Sentinel or Cluster connections. Review changes proposed by Work and approve each batch before deleting keys or changing expiry. Writes require Redis 7 or newer and appropriate permissions. See the [connection and batch guide](https://github.com/dorylab/redis-studio/blob/v0.3.0/README.md) for RedisJSON support, large keys and access controls.
+
 ## Read-only Studio apps
 
 These data sources require Dory host capability level **0.46.0** or later. They are available in the signed v6 catalog for Apple silicon Macs and self-hosted Linux x64 and ARM64 servers. Dory 0.45.1 cannot install them. For the SQL apps, see [supported read-only queries](https://github.com/dorylab/dory/blob/main/docs/apps/remote-sql.md#read-only-analytics-for-independent-drivers).
@@ -41,7 +47,6 @@ These data sources require Dory host capability level **0.46.0** or later. They 
 | [PGlite Studio](https://github.com/dorylab/pglite-studio) | [0.1.0](https://github.com/dorylab/pglite-studio/releases/tag/v0.1.0) | A standalone PGlite Socket service. |
 | [Trino Studio](https://github.com/dorylab/trino-studio) | [0.1.0](https://github.com/dorylab/trino-studio/releases/tag/v0.1.0) | Trino coordinator with catalog and schema selection. |
 | [Presto Studio](https://github.com/dorylab/presto-studio) | [0.1.0](https://github.com/dorylab/presto-studio/releases/tag/v0.1.0) | Presto coordinator with catalog and schema selection. |
-| [Redis Studio](https://github.com/dorylab/redis-studio) | [0.1.0](https://github.com/dorylab/redis-studio/releases/tag/v0.1.0) | Standalone Redis with bounded key previews and inspection of selected keys. |
 
 ## Developer Kit
 
