@@ -109,9 +109,9 @@
     "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0"
   },
   "dory.redis-studio": {
-    "description": "Read-only Redis data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "description": "Browse and edit seven Redis data types on standalone, Sentinel and Cluster connections. Review changes and manage expiry in batches.",
     "id": "dory.redis-studio",
-    "manifestSha256": "cd81caef755759c4fb6a398e156a6fdb9e376c9a1536fa90242e007d08061b61",
+    "manifestSha256": "f45ec288aede75fc2f6cb28d334bc4d6ea7e3a640d0bb8163292e147e9959388",
     "publisher": "dorylab",
     "repository": "dorylab/redis-studio",
     "screenshots": [],

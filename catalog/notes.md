@@ -1,1 +1,1 @@
-Added icons and Explorer screenshots for CockroachDB, libSQL, OceanBase, PGlite, Presto, Redis, TiDB, Trino and Turso Studio. The galleries also show SQL queries and charts for the eight SQL drivers and the key schema for Redis. Plugin packages and compatibility requirements are unchanged.
+[dory.redis-studio 0.3.0](https://github.com/dorylab/redis-studio/releases/tag/v0.3.0)
