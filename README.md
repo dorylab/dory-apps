@@ -29,9 +29,9 @@ LanceDB Studio 1.2.0 opens pinned table versions in the native Dory SQL Console.
 
 ## Redis Studio
 
-[Redis Studio 0.3.1](https://github.com/dorylab/redis-studio/releases/tag/v0.3.1) is available in App Center on Apple silicon Macs and self-hosted Linux x64 and arm64 servers. Upgrade to [Dory 0.47.0](https://github.com/dorylab/dory/releases/tag/v0.47.0) or later before updating the plugin. Existing standalone connections keep their settings.
+[Redis Studio 0.3.2](https://github.com/dorylab/redis-studio/releases/tag/v0.3.2) is available in App Center on Apple silicon Macs and self-hosted Linux x64 and arm64 servers. Upgrade to [Dory 0.47.0](https://github.com/dorylab/dory/releases/tag/v0.47.0) or later before updating the plugin. This update adds the Redis logo to Data Sources and the connection switcher. Existing connections keep their settings.
 
-Browse seven data types on standalone, Sentinel or Cluster connections. All matches respects the key pattern and type filter. Review each batch before deleting keys or changing expiry. The key list and open details refresh after each batch. Writes require Redis 7 or newer and appropriate permissions. See the [connection and batch guide](https://github.com/dorylab/redis-studio/blob/v0.3.1/README.md) for RedisJSON support, large keys and access controls.
+Browse seven data types on standalone, Sentinel or Cluster connections. All matches respects the key pattern and type filter. Review each batch before deleting keys or changing expiry. The key list and open details refresh after each batch. Writes require Redis 7 or newer and appropriate permissions. See the [connection and batch guide](https://github.com/dorylab/redis-studio/blob/v0.3.2/README.md) for RedisJSON support, large keys and access controls.
 
 ## Read-only Studio apps
 
