@@ -4,6 +4,6 @@
     "repository": "dorylab/redis-studio",
     "workflow": ".github/workflows/ci.yml",
     "workflowSha256": "a6c2ab7fd0433a226e7fcacc696bfad9a157edb4df8fdaa05dca801d11e421f0",
-    "description": "Read-only Redis data source for Dory Explorer, Work, charts, reports and Knowledge.",
+    "description": "Browse and edit seven Redis data types on standalone, Sentinel and Cluster connections. Review changes and manage expiry in batches.",
     "screenshots": []
 }
