@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 32,
+  "revision": 33,
   "apps": [
     {
       "id": "dory.discover",
@@ -407,7 +407,7 @@
     },
     {
       "id": "dory.redis-studio",
-      "sha256": "732c5f366c1535312fc4248be806c374f0c8aa654ef2a16dbcaec27bb1841d30",
+      "sha256": "93279a1844d0bb8467d5b6f8a42aac67dcaf2d3d93f5b6e0871242c863fb0812",
       "screenshots": [
         "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/explorer.png",
         "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/structure.png"
@@ -416,7 +416,7 @@
     },
     {
       "id": "dory.redis-studio",
-      "sha256": "8da9f86f9b09b36ee2263b4c547621fdf10eb6a599172ec2641d90759432001e",
+      "sha256": "3ee9aca2b2bcda1243f59f67269f2b98b0f468db945811436923f4bbf3f0acc7",
       "screenshots": [
         "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/explorer.png",
         "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/structure.png"
@@ -425,7 +425,7 @@
     },
     {
       "id": "dory.redis-studio",
-      "sha256": "4e067900ce340395366de99ed33c2d518368e8b090c48b758a8a775782d1fedb",
+      "sha256": "7337d8c39e3a8aa86ef0dff4e971a2d4014b6ae77a1379b671c6dbc1a849b548",
       "screenshots": [
         "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/explorer.png",
         "https://raw.githubusercontent.com/dorylab/dory-apps/catalog-30/catalog/media/redis/structure.png"
